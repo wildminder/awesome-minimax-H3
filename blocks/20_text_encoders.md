@@ -78,4 +78,15 @@ Built from [`llmfan46/Qwen3-VL-32B-Instruct-ultra-uncensored-heretic`](https://h
 | `qwen3.5_9b_projection` | ![fp32][badge-fp32] | 368.1 MB | [![][gh-Alissonerdx]](https://huggingface.co/Alissonerdx/Qwen3.5-9B-Minimax-H3/resolve/main/minimax_h3_qwen3.5_9b_projection.safetensors) |
 | `qwen3.5_9b_lora` | ![bf16][badge-bf16] | 14.6 MB | [![][gh-Alissonerdx]](https://huggingface.co/Alissonerdx/Qwen3.5-9B-Minimax-H3/resolve/main/minimax_h3_qwen3.5_9b_lora.safetensors) |
 
+<a id="enc-tepk"></a>
 
+### ▣ Plato's Key Encoders (TE-PK, experimental)
+
+[TE-PK-Minimax-H3](https://huggingface.co/Alissonerdx/TE-PK-Minimax-H3) by Alissonerdx — Plato's Key projections and encoder LoRAs that map Qwen4 / Gemma4 / Qwen3.5 / Inkling-2 text encoders into H3 conditioning; vision variants also project reference images. ⚠️ Not drop-in `CLIPLoader` files — needs [ComfyUI-H3-Text-Encoders](https://github.com/alisson-anjos/ComfyUI-H3-Text-Encoders) v0.11.2+. Apache-2.0.
+
+| Model Name | Precision | Size | Download |
+| :--- | :---: | :---: | :--- |
+| `qwen4_35b_a3b_w4a8` · full encoder | ![w4a8][badge-w4a8] | 42.01 GB | [![][gh-Alissonerdx]](https://huggingface.co/Alissonerdx/TE-PK-Minimax-H3/resolve/main/text_encoders/qwen4_35b_a3b_w4a8_gptq.safetensors) |
+| `gemma4_31b_it` · full encoder | ![bf16][badge-bf16] | 58.28 GB | [![][gh-Alissonerdx]](https://huggingface.co/Alissonerdx/TE-PK-Minimax-H3/resolve/main/text_encoders/gemma4_31b_it_bf16.safetensors) |
+| `qwen4 pk_lora` · text adapter | ![fp16][badge-fp16] | 236.6 MB | [![][gh-Alissonerdx]](https://huggingface.co/Alissonerdx/TE-PK-Minimax-H3/resolve/main/Qwen4/minimax_h3_32b_pk_lora_qwen4_35b_a3b_w4a8.safetensors) |
+| `gemma4_31b pk_lora` · text adapter | ![fp16][badge-fp16] | 729.7 MB | [![][gh-Alissonerdx]](https://huggingface.co/Alissonerdx/TE-PK-Minimax-H3/resolve/main/gemma4/minimax_h3_32b_pk_lora_gemma4_31b.safetensors) |

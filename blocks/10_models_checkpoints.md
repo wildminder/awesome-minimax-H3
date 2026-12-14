@@ -441,6 +441,13 @@ Patch-required FL2VA for the **10Eros_Max** fine-tune. DT-sQKV edition ([DmitryD
 | :--- | :---: | :--- | :---: | :--- |
 | FL2VA 10Eros | ![int8][badge-int8] | ⚠️ DT-sQKV ConvRot | 21.00 GB | [![][gh-DmitryDB]](https://huggingface.co/DmitryDB/MiniMax-H3-10Eros-Max-DT-sQKV/resolve/main/FL2VA/10Eros_Max_H3_FL2VA-DT-sQKV-INT8-ConvRot.safetensors) |
 
+[Sakura H3 Hybrid Anime](https://civitai.red/models/3077672) is an anime-oriented full H3 fine-tune (bf16; also handles general video).
+
+| Checkpoint | Precision | Size | Download |
+| :--- | :---: | :---: | :--- |
+| Sakura H3 Hybrid Anime | ![bf16][badge-bf16] | 37.8 GB | [![][badge-civitai]](https://civitai.red/models/3077672) |
+
+
 #### H3 × Z-Image Graft (joeygambino)
 
 Z-Image's spatial-attention profile grafted onto H3's engine (`zs05` = late-block gains, dose 0.5) — richer sets and textures, same identity, no per-shot sharpening creep. Native ComfyUI cuts load with the plain **Load Diffusion Model** node (ComfyUI 0.32+); GGUF quants for the [GGUF repo](https://huggingface.co/joeygambino/MiniMax-H3-x-Z-Image-GGUF) (fl2va/ref2va × curve/standard, Q4_0–Q8_0 + Q3mix, 10.7–24.1 GB). RTX 30/40: the GGUF repo is 4–8× faster than any 4-bit comfy-native arm on Ampere.
@@ -713,6 +720,18 @@ Civitai-backup repo of **merged / pre-quantized full checkpoints** — mostly co
 * **Runtime** — [TaoLiveAIGC/TaoMate-H3](https://github.com/TaoLiveAIGC/TaoMate-H3) (Python, `pip install -e .`): PyTorch 2.8 + CUDA 12.8, vLLM 0.11.1, Hopper flash-attention; auto-downloads the adapter on first run.*
 * **ComfyUI conversions** — [drbaph](https://huggingface.co/drbaph/MiniMax-H3-Turbo-Lora-ComfyUI) repacked the adapter as `minimax_h3_taomate_fl2va_3step_ema_comfyui.safetensors` (experimental, recommended 3/4-step sigma ladders — see Turbo), and [Kijai/MiniMax-H3_comfy](https://huggingface.co/Kijai/MiniMax-H3_comfy) hosts a resized `minimax_h3_taomate_3step_lora_avg_rank_19_bf16.safetensors`.*
 
+#### Sparse MoE (Agnes-AI / Winnougan)
+
+Token-level mixture-of-experts for H3 FL2VA blocks 15–34: one shared expert plus one of eight routed experts per token. [Agnes-AI](https://huggingface.co/Agnes-AI/Agnes-Video-H3-MoE) ships the composite package — `step-60.safetensors` is the router/LoRA, and `FL2VA/` alone runs the dense model. [Winnougan](https://huggingface.co/Winnougan/MiniMax-H3-MoE-Experts) ships prebuilt experts for the `h3-moe` ComfyUI node. ⚠️ Neither is a drop-in checkpoint: Agnes needs the reference DiffSynth loader, and each Winnougan expert is bound to the base it was built from.
+
+| Component | Base | Size | Download |
+| :--- | :--- | :---: | :--- |
+| Router + LoRA · step-60 | Agnes composite | 620.5 MB | [![][gh-Agnes--AI]](https://huggingface.co/Agnes-AI/Agnes-Video-H3-MoE/resolve/main/step-60.safetensors) |
+| Experts · FL2VA | FL2VA pruned int8 | 15.70 GB | [![][gh-Winnougan]](https://huggingface.co/Winnougan/MiniMax-H3-MoE-Experts/resolve/main/h3_moe_minimax_h3_fl2va_pruned_int8.safetensors) |
+| Experts · Ref2VA | Ref2VA pruned int8 convrot | 15.70 GB | [![][gh-Winnougan]](https://huggingface.co/Winnougan/MiniMax-H3-MoE-Experts/resolve/main/h3_moe_minimax-h3_ref2va_pruned_int8_convrot.safetensors) |
+| Experts · Sulphur3 + 10Eros-Max | merge int8 convrot | 15.70 GB | [![][gh-Winnougan]](https://huggingface.co/Winnougan/MiniMax-H3-MoE-Experts/resolve/main/h3_moe_Minimax-H3-Sulphur3-10Erosmax-Merge_int8_convrot.safetensors) |
+| Experts · Singularity x 10Eros-Max PRISM | merge int8 | 15.70 GB | [![][gh-Winnougan]](https://huggingface.co/Winnougan/MiniMax-H3-MoE-Experts/resolve/main/h3_moe_Minimax-h3_Singularity_x_10Eros-Max_PRISM_int8.safetensors) |
+
 #### Rung-Omega (yeowon)
 
 Ternary-quantized pruned FL2VA checkpoint bundled with the **TheoremFlow-Ω** runtime — [yeowon](https://huggingface.co/yeowon/MiniMax-H3-Rung-Omega). ⚠️ Not a drop-in `UNETLoader` model: it needs the bundled `src/register_comfyui_rung_omega.py` patch to ComfyUI's `comfy/quant_ops.py` and `comfy/ops.py`, plus `src/theoremflow_omega.py`.
@@ -720,6 +739,16 @@ Ternary-quantized pruned FL2VA checkpoint bundled with the **TheoremFlow-Ω** ru
 | Checkpoint | Precision | Size | Download |
 | :--- | :---: | :---: | :--- |
 | `minimax_h3_fl2va_pruned_rung_omega` | Ternary (Base-243) | 16.2 GB | [![][gh-yeowon]](https://huggingface.co/yeowon/MiniMax-H3-Rung-Omega/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_rung_omega.safetensors) |
+
+#### Helio Ultra (HelioAI)
+
+Compressed FL2VA checkpoint with a self-contained low-VRAM runtime; needs the upstream Qwen3-VL text encoder and H3 VAEs from Comfy-Org. ⚠️ Custom `.mmh3s` format and CLI runtime — not a ComfyUI drop-in; community licence excludes EU/UK/KR/US.
+
+| Component | Format | Size | Download |
+| :--- | :--- | :---: | :--- |
+| FL2VA DiT | D4 lattice, 2.68 bpw | 6.28 GB | [![][gh-HelioAI]](https://huggingface.co/HelioAI/Helio-MiniMax-H3-Ultra/resolve/main/models/Helio-MiniMax-H3-Ultra-2.68bpw.mmh3s) |
+| Few-step adapter · ConvRect | PEFT adapter | 3.5 MB | [![][gh-HelioAI]](https://huggingface.co/HelioAI/Helio-MiniMax-H3-Ultra/resolve/main/mmh3_compress/adapters/mmh3_fewstep_convrect.safetensors) |
+| Few-step adapter · PDD4 | PEFT adapter | 15.8 MB | [![][gh-HelioAI]](https://huggingface.co/HelioAI/Helio-MiniMax-H3-Ultra/resolve/main/mmh3_compress/adapters/mmh3_fewstep_pdd4.safetensors) |
 
 #### SparseRef15 Hybrid (Aki7777777)
 

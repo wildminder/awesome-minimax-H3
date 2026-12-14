@@ -77,6 +77,9 @@ LoRA adapters for MiniMax-H3, organized by type. Trigger words live in the descr
 | CrossView Warp v1 | ![Camera][ltype-camera] | Novel-view synthesis for **Ref2VA** — re-renders a clip from a camera offset (azimuth/elevation). Needs a depth-warp input from the [CrossViewWarp](https://github.com/cseti007/ComfyUI-CrossViewWarp) node (+ MoGe) wired as an Add Guide at frame 0; trigger `crossview`, strength 0.8. | 569 MB | [![][gh-Cseti]](https://huggingface.co/Cseti/MiniMax-H3_Ref2VA-LoRA-CrossView-Warp_v1) |
 | Handheld Shaky Cam | ![Camera][ltype-camera] | Handheld / shaky-cam camera movement; Civitai mirror, no trigger word. Use one camera LoRA per shot. | 74 MB | [![][gh-neph1]](https://huggingface.co/neph1/minimax_h3_handheld_shaky_camera) |
 | ORB360 CardSpin | ![Camera][ltype-camera] | Ref2VA orbit / card-spin: `ORB360_CW` orbits a frozen subject 360°; `ORB360_CARDSPIN` spins the photo like a thin card. Model-only LoRA node at 1.0; one reference image + a `prompts/` caption. | 569 MB | [![][gh-MATLOWAI]](https://huggingface.co/MATLOWAI/MiniMax-H3-ORB360-CardSpin) |
+| ReFrame Video Inpainting | ![Utility][ltype-utility] | Ref2VA re-framing — fills grey (RGB 128) gaps left by moved or reframed subjects. ⚠️ Needs the ReFrameVideo editor and its ComfyUI-Reframe nodes; community licence excludes EU/UK/KR/US. | 568.8 MB | [![][gh-VoidEclipseAI]](https://huggingface.co/VoidEclipseAI/MiniMax-H3-ReFrame-VideoInpainting-LoRA/resolve/main/ReFrameVideo-H3-LoRA-v1.safetensors) |
+| Variable Clock | ![Motion][ltype-motion] | Variable frame-rate timing LoRAs for slow motion and hold clips; seven Stage-2 clock variants. ⚠️ Needs the experimental MAINodes `exp-stage2-rys` branch. | 235–284 MB | [![][gh-MATLOWAI]](https://huggingface.co/MATLOWAI/MiniMax-H3-Variable-Clock) |
+| AnimateDiff V2 | ![Motion][ltype-motion] | AnimateDiff-style surreal motion with H3's photographic look; 17-checkpoint source archive. Trigger `AnimateDiff, `; ⚠️ flagship adapter in the companion release repo. | 90.3 MB | [![][gh-kentskooking]](https://huggingface.co/kentskooking/MiniMax-H3-AnimateDiff-V2-Source) |
 | Turnaround | ![Utility][ltype-utility] | One reference + one instruction → five progressively rotated views of the subject in a single pass. | 60 MB | [![][gh-matlod]](https://huggingface.co/matlod/minimax-h3-turnaround) |
 | Five View | ![Utility][ltype-utility] | Multi-angle character sheet — five views of a subject in one pass; RunningHub-hosted, runs locally. | 60 MB | [![][gh-RunningHubAI]](https://huggingface.co/RunningHubAI/rh-minimax-h3-five-view-512-s1500.safetensors-lora) |
 | Digicam Realism Improve | ![Style][ltype-style] | Camera-simulation realism — sensor noise and a photographic look; RunningHub-hosted, no trigger word documented. | 148 MB | [![][gh-RunningHubAI]](https://huggingface.co/RunningHubAI/rh-minimax-h3-digicam-realism-improve-lora) |
@@ -330,6 +333,7 @@ LoRAs published on CivitAI. Some releases cover several base models — choose t
 | Nyarlith | ![Character][ltype-character] | Original eldritch tentacled character. | 147.9 MB | [![][badge-civitai]](https://civitai.red/models/2912301) |
 | Doctor Penny | ![Character][ltype-character] | Original plague-doctor persona character; v2 improves voice. | 147.9 MB | [![][badge-civitai]](https://civitai.red/models/2857823) |
 | Sister Hazel | ![Character][ltype-character] | Original chipmunk nun character. | 147.9 MB | [![][badge-civitai]](https://civitai.red/models/2849433) |
+| Nostalgic Low Poly Style | ![Style][ltype-style] | Retro low-poly / PS1-N64 game look; trigger `nlpstyle`. | 295.8 MB | [![][badge-civitai]](https://civitai.red/models/3070105) |
 
 #### H3-Image LoRAs
 
@@ -347,6 +351,7 @@ LoRAs for the **image-only** H3-Image builds ([P-H3-Image](https://huggingface.c
 | Rurudo Style | ![Style][ltype-style] | Flat anime-color illustration style for H3 Image. | 295.8 MB | [![][badge-civitai]](https://civitai.red/models/3054448) |
 | Woodland Camo BDU | ![Character][ltype-character] | Woodland-camo uniform; trigger `Woodland Camo BDU`. Also reported to work in H3 video. | 295.8 MB | [![][badge-civitai]](https://civitai.red/models/3054134) |
 | Sweet Butter Cookie Style | ![Style][ltype-style] ![NSFW][ltype-nsfw] |  ⚠️ NSFW — turns photos or renders into a cookie-like style while keeping the composition. | 147.9 MB | [![][badge-civitai]](https://civitai.red/models/3035952) |
+| DC Dark Fantasy Style 4 | ![Style][ltype-style] | Dark-fantasy, grainy retro look for H3 Image; trigger `dcd@rkf@ntsy`. | 295.8 MB | [![][badge-civitai]](https://civitai.red/models/2993912) |
 
 ### ▣ RefMods
 

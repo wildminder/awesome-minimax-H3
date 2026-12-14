@@ -22,6 +22,7 @@ A curated list of models, text encoders, quants, and tools for the MiniMax-H3 om
 * [Text Encoders](#text-encoder)
   * [Alternative Encoders](#enc-alt)
   * [Qwen3.5-9B Encoder](#enc-qwen35)
+  * [TE-PK Encoders](#enc-tepk)
 * [Separated Components](#components)
   * [VAE (Video & Audio)](#components-vae)
   * [Tiny Autoencoder (TAE)](#tae)

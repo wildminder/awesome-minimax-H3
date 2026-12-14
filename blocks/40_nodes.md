@@ -79,6 +79,12 @@
 | [H3 Continuity Studio](https://github.com/KadoBOT/ComfyUI-H3-Continuity-Studio) | KadoBOT | ![Conditioning][cat-cond] | Timeline studio for multi-shot sequences with visual memory across scenes and optional Story writing. ⚠️ Needs core Context Windows. MIT. |
 | [SOLRICKS Upscaler](https://github.com/SOLRICKS/comfyui-solricks) | SOLRICKS | ![Upscaling][cat-upscale] | Upscales an H3 video through a latent upscaler plus an INT8 refiner; also ships anti-aliasing nodes. |
 | [Banzhang All](https://github.com/alinuo666/ComfyUI-Banzhang-All) | alinuo666 | ![Conditioning][cat-cond] | Chinese-language H3 node pack: three-pass sampling, multi-segment chaining, director studio and VRAM tools. ⚠️ Chinese UI; needs a full ComfyUI restart. GPL-3.0. |
+| [ComfyUI-H3-Text-Encoders](https://github.com/alisson-anjos/ComfyUI-H3-Text-Encoders) | alisson-anjos | ![Prompt][cat-prompt] | Plato's Key calibration and encoder loading for Qwen / Gemma / Inkling text encoders on H3; six workflows. ⚠️ GPL-3.0. |
+| [H3 Temporal Latent Upscaler](https://github.com/HyRo34/Minimax-H3-Temporal-Latent-Upscaler) | HyRo34 | ![Upscaling][cat-upscale] | Adaptive temporal repair and joint spatial latent upscaling for H3; two workflows. |
+| [BetterRef](https://github.com/yaoliliu/BetterRef) | yaoliliu | ![Conditioning][cat-cond] | Multi-character references with editable role masks for native MiniMax H3 Image. |
+| [H3-ReTime](https://github.com/Alex240z/ComfyUI-H3-ReTime) | Alex240z | ![Upscaling][cat-upscale] | Temporal upscale from four images per latent to one for clearer H3 motion. |
+| [H3Anim](https://github.com/Ercelcan/Comfyui-H3Anim) | Ercelcan | ![Conditioning][cat-cond] | H3 animation generation with transparency and sprite-sheet export. |
+| [RAMP](https://github.com/WASasquatch/ramp-comfyui) | WASasquatch | ![Conditioning][cat-cond] | Per-reference attention strength for H3 picture, video and audio references. MIT. |
 
 ### ▣ Special Stuff
 

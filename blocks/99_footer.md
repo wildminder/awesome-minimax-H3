@@ -140,6 +140,10 @@
 [gh-neonforestmist]: https://img.shields.io/badge/neonforestmist-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-tazmannner]: https://img.shields.io/badge/tazmannner-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-johndpope]: https://img.shields.io/badge/johndpope-lightgrey?style=flat-square&logo=huggingface&logoColor=white
+[gh-VoidEclipseAI]: https://img.shields.io/badge/VoidEclipseAI-lightgrey?style=flat-square&logo=huggingface&logoColor=white
+[gh-kentskooking]: https://img.shields.io/badge/kentskooking-lightgrey?style=flat-square&logo=huggingface&logoColor=white
+[gh-Agnes--AI]: https://img.shields.io/badge/Agnes--AI-lightgrey?style=flat-square&logo=huggingface&logoColor=white
+[gh-HelioAI]: https://img.shields.io/badge/HelioAI-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [badge-civitai]: https://img.shields.io/badge/CivitAI-1976D2?style=flat-square
 
 [ltype-character]: https://img.shields.io/badge/Character-0077cc?style=flat-square
