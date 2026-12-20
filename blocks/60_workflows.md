@@ -68,6 +68,7 @@ ComfyUI workflow templates and community graphs for MiniMax-H3, organized by gen
 | [MiniMax-H3-ComfyUI workflows (pack)](https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/tree/main/workflows) | Alissonerdx | Bundle | 19 graphs for the repo's LMS, style transfer, VFX edit, head swap, character swap and motion-transfer LoRAs, plus planner and image-swap variants. |
 | [SOLRICKS upscaler workflows (pack)](https://huggingface.co/SOLRICKS/MiniMax-H3-Upscaler/tree/main/SOLRICKS_MiniMaxH3_Workflows_T2V_I2V_FLF_Ref2V_V3_AllWorkflows) | SOLRICKS | Bundle | Five T2V / I2V / FLF / Ref2V / V2V graphs for the upscaler node. |
 | [H3 side-by-side chain](https://github.com/LucianoCirino/h3-side-by-side-chain) | LucianoCirino | Multi-shot | Character swaps by side-by-side latent pinning, chained with Geiru Context; two workflow JSONs. |
+| [Motion LoRAs workflows (pack)](https://huggingface.co/kentskooking/MiniMax-H3-Motion-LoRAs) | kentskooking | Bundle | Four graphs for Anim2D Motion V1 and AnimateDiff V2, including an 8-image loop and auto-prompt variant. |
 
 *Comfy-Org's original `templates/video_minimax_h3_*` T2V/I2V/R2V graphs were moved to `archived/` and are now API-based (Hailuo/Minimax API) templates — links above point to the archived JSONs.*
 

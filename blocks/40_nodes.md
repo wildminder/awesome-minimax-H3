@@ -80,11 +80,12 @@
 | [SOLRICKS Upscaler](https://github.com/SOLRICKS/comfyui-solricks) | SOLRICKS | ![Upscaling][cat-upscale] | Upscales an H3 video through a latent upscaler plus an INT8 refiner; also ships anti-aliasing nodes. |
 | [Banzhang All](https://github.com/alinuo666/ComfyUI-Banzhang-All) | alinuo666 | ![Conditioning][cat-cond] | Chinese-language H3 node pack: three-pass sampling, multi-segment chaining, director studio and VRAM tools. ⚠️ Chinese UI; needs a full ComfyUI restart. GPL-3.0. |
 | [ComfyUI-H3-Text-Encoders](https://github.com/alisson-anjos/ComfyUI-H3-Text-Encoders) | alisson-anjos | ![Prompt][cat-prompt] | Plato's Key calibration and encoder loading for Qwen / Gemma / Inkling text encoders on H3; six workflows. ⚠️ GPL-3.0. |
-| [H3 Temporal Latent Upscaler](https://github.com/HyRo34/Minimax-H3-Temporal-Latent-Upscaler) | HyRo34 | ![Upscaling][cat-upscale] | Adaptive temporal repair and joint spatial latent upscaling for H3; two workflows. |
+| [H3 Temporal Latent Upscaler](https://github.com/HyRo34/Minimax-H3-Temporal-Latent-Upscaler) | HyRo34 | ![Upscaling][cat-upscale] | Adaptive temporal repair and joint spatial latent upscaling for H3; four workflows. |
 | [BetterRef](https://github.com/yaoliliu/BetterRef) | yaoliliu | ![Conditioning][cat-cond] | Multi-character references with editable role masks for native MiniMax H3 Image. |
 | [H3-ReTime](https://github.com/Alex240z/ComfyUI-H3-ReTime) | Alex240z | ![Upscaling][cat-upscale] | Temporal upscale from four images per latent to one for clearer H3 motion. |
 | [H3Anim](https://github.com/Ercelcan/Comfyui-H3Anim) | Ercelcan | ![Conditioning][cat-cond] | H3 animation generation with transparency and sprite-sheet export. |
 | [RAMP](https://github.com/WASasquatch/ramp-comfyui) | WASasquatch | ![Conditioning][cat-cond] | Per-reference attention strength for H3 picture, video and audio references. MIT. |
+| [H3 Mask Acceleration](https://github.com/knoic/ComfyUI-H3-MaskAcceleration) | knoic | ![Acceleration][cat-accel] | Mask-aware token thinning for masked H3 video edits — skips far-background tokens in middle blocks while protecting moving subjects. No extra weights; no licence declared. |
 
 ### ▣ Special Stuff
 
@@ -124,13 +125,22 @@
 
 * **MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA** ([lightx2v](https://huggingface.co/lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA)) — 27B FL2VA twin (12 shards, no MTP, 51.0 GiB), text + optional first/last frame. ⚠️ No `LICENSE` file shipped in the repo.
 
-* **Gemma4-12B-H3-Prompt-Extend** ([Wuli-art](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend)) — Gemma4-12B prompt rewriter for H3 FL2VA / Ref2VA. ⚠️ Needs separate ComfyUI workflows, not a drop-in text encoder. Apache-2.0.
+* **Gemma4-H3-Prompt-Extend (12B & E4B)** ([Wuli-art](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend)) — Gemma4 prompt rewriter for H3 FL2VA / Ref2VA; 12B-IT, 12B-IT Abliterated and E4B-IT builds. ⚠️ Needs separate ComfyUI workflows, not a drop-in text encoder. Apache-2.0.
 
   | Format | Precision | Size | Download |
   | :--- | :---: | :--- | :--- |
-  | BF16 | ![bf16][badge-bf16] | 22.31 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_12b_h3_pe_bf16.safetensors) |
-  | FP8 | ![fp8][badge-fp8] | 12.11 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_12b_h3_pe_fp8_scaled.safetensors) |
-  | INT8 | ![int8][badge-int8] | 12.13 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_12b_h3_pe_int8.safetensors) |
+  | 12B · BF16 | ![bf16][badge-bf16] | 22.31 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_12b_h3_pe_bf16.safetensors) |
+  | 12B · FP8 | ![fp8][badge-fp8] | 12.11 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_12b_h3_pe_fp8_scaled.safetensors) |
+  | 12B · INT8 | ![int8][badge-int8] | 12.13 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_12b_h3_pe_int8.safetensors) |
+  | 12B Abliterated · BF16 | ![bf16][badge-bf16] | 22.31 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_12b_it_Abliterated_h3_pe_bf16.safetensors) |
+  | 12B Abliterated · FP8 | ![fp8][badge-fp8] | 12.11 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_12b_it_Abliterated_h3_pe_fp8_scaled.safetensors) |
+  | 12B Abliterated · INT8 | ![int8][badge-int8] | 12.13 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_12b_it_Abliterated_h3_pe_int8.safetensors) |
+  | E4B · BF16 | ![bf16][badge-bf16] | 14.82 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_e4b_h3_pe_bf16.safetensors) |
+  | E4B · FP8 | ![fp8][badge-fp8] | 11.19 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_e4b_h3_pe_fp8_scaled.safetensors) |
+  | E4B · INT8 | ![int8][badge-int8] | 11.20 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_e4b_h3_pe_int8.safetensors) |
+  | E4B Abliterated · BF16 | ![bf16][badge-bf16] | 14.82 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_e4b_it_Abliterated_h3_pe_bf16.safetensors) |
+  | E4B Abliterated · FP8 | ![fp8][badge-fp8] | 11.19 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_e4b_it_Abliterated_h3_pe_fp8_scaled.safetensors) |
+  | E4B Abliterated · INT8 | ![int8][badge-int8] | 11.20 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_e4b_it_Abliterated_h3_pe_int8.safetensors) |
 
 * **Prompt Rewriter Qwen3.8-27B Ref2VA — abliterated oQ4e quants** — 27B Ref2VA rewriter with safety refusals removed, in Apple Silicon MLX quants with the MTP head kept. ⚠️ [oMLX](https://github.com/jundot/omlx) / MLX only; not loadable in ComfyUI or vLLM. No licence file shipped.
 

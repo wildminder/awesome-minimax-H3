@@ -29,6 +29,7 @@ A curated list of models, text encoders, quants, and tools for the MiniMax-H3 om
   * [Image VAE (Mamad8)](#cliproj)
   * [Clip Projection (ClipProj)](#cliproj)
   * [Mixed-Resolution Maps](#mpeg)
+  * [Temporal Latent Upscaler](#tupscaler)
 * [LoRA](#lora)
   * [All LoRAs](#lora)
   * [RefMods](#refmods)

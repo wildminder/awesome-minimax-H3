@@ -565,9 +565,19 @@ Accelerated FL2VA/Ref2VA hybrid checkpoint with DMAD and PDMD distillation baked
 | Hybrid DMAD/PDMD · INT8 ConvRot | ![int8][badge-int8] | 18.89 GB | [![][gh-OliviaRossi]](https://huggingface.co/OliviaRossi/Minimax-H3-Hybrid-DMAD-PDMD/resolve/main/Minimax-H3-Hybrid-DMAD-PDMD_int8.safetensors) |
 | Hybrid DMAD/PDMD · W6A8_G32 | ![w6a8][badge-w6a8] | 14.81 GB | [![][gh-OliviaRossi]](https://huggingface.co/OliviaRossi/Minimax-H3-Hybrid-DMAD-PDMD/resolve/main/Minimax-H3-Hybrid-DMAD-PDMD_w6a8_g32.safetensors) |
 
+#### Singularity V3 (DataifyResearch)
+
+**Singularity V3** — Ref2VA fine-tune by AIGC-Singularity and the Dataify team with selected FL2VA layers merged in; aimed at combat, camera work, character performance and audio. ⚠️ MiniMax H3 Community License with territorial restrictions. [Repo](https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3)
+
+| Checkpoint | Precision | Size | Download |
+| :--- | :---: | :---: | :--- |
+| Singularity ref2va v3 | ![bf16][badge-bf16] | 61.73 GB | [![][gh-DataifyResearch]](https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3/resolve/main/Minimax-h3_Singularity_ref2va_v3_bf16.safetensors) |
+| Singularity ref2va v3 | ![int8][badge-int8] | 31.67 GB | [![][gh-DataifyResearch]](https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3/resolve/main/Minimax-h3_Singularity_ref2va_v3_int8.safetensors) |
+| Singularity ref2va v3 · pruned | ![int8][badge-int8] | 19.53 GB | [![][gh-DataifyResearch]](https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3/resolve/main/Minimax-h3_Singularity_ref2va_v3_pruned_int8.safetensors) |
+
 #### PRISM — Singularity × 10Eros-Max (OliviaRossi)
 
-**PRISM** — weight-space merge of WarmBloodAban's Singularity V2 BF16 with TenStrip's 10Eros-Max 8-step TURBO beta6/beta7 BF16 via a custom PRISM-v2 algorithm — [OliviaRossi](https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM). The int8 / w6a8 builds carry `pruned: curve_rank8` in `__metadata__`; the fp16 build carries only the merge provenance. ⚠️ Requires the companion `adaln_affine.safetensors` side-file; one source is the NSFW 10Eros-Max graft; the fp16 `__metadata__` names beta6 while `merge_recipe.json` names beta7 as source_b. The int8HQ PikaFlex / beta7 builds reference a `FastH3_Omni_support_bf16.safetensors` side-file that is **not shipped** in the repo. [CivitAI mirror](https://civitai.red/models/3019421).
+**PRISM** — weight-space merge of WarmBloodAban's Singularity V2 BF16 with TenStrip's 10Eros-Max 8-step TURBO beta6/beta7 BF16 via a custom PRISM-v2 algorithm — [OliviaRossi](https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM). The int8 / w6a8 builds carry `pruned: curve_rank8` in `__metadata__`; the fp16 build carries only the merge provenance. ⚠️ Requires the companion `adaln_affine.safetensors` side-file; one source is the NSFW 10Eros-Max graft; the fp16 `__metadata__` names beta6 while `merge_recipe.json` names beta7 as source_b. The int8HQ PikaFlex / beta7 builds reference a `FastH3_Omni_support_bf16.safetensors` side-file that is **not shipped** in the repo. [CivitAI mirror](https://civitai.red/models/3019421). A newer **Singularity V3 x 10Eros-Max Raw** Ref2VA merge ships pruned BF16 and INT8 ConvRot builds with no turbo LoRA baked in.
 
 | Checkpoint | Precision | Size | Download |
 | :--- | :---: | :---: | :--- |
@@ -581,6 +591,8 @@ Accelerated FL2VA/Ref2VA hybrid checkpoint with DMAD and PDMD distillation baked
 | PikaFlex 1.00 int8HQ | ![int8][badge-int8] | 21.32 GB | [![][gh-OliviaRossi]](https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM/resolve/main/10Eros_Max_SingularityV2_PikaFlex_1.00_int8HQ.safetensors) |
 | 8step TURBO beta7 int8HQ | ![int8][badge-int8] | 21.32 GB | [![][gh-OliviaRossi]](https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM/resolve/main/10Eros_Max_h3_8stepTURBO_beta7_SingularityV2_int8HQ.safetensors) |
 | TURBO-hybrid beta5 v1.3 int8 | ![int8][badge-int8] | 19.53 GB | [![][gh-OliviaRossi]](https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM/resolve/main/10Eros_Max_h3_TURBO-hybrid_beta5_Singularity_v1.3_int8.safetensors) |
+| SingularityV3 x 10ErosMax Raw · pruned BF16 | ![bf16][badge-bf16] | 37.54 GB | [![][gh-OliviaRossi]](https://huggingface.co/OliviaRossi/Minimax-H3-SingularityV3-x-10ErosMax-Ref2VA/resolve/main/Minimax-h3_SingularityV3_x_10ErosMaxRaw_ref2va_pruned_bf16.safetensors) |
+| SingularityV3 x 10ErosMax Raw · pruned INT8 ConvRot | ![int8][badge-int8] | 19.61 GB | [![][gh-OliviaRossi]](https://huggingface.co/OliviaRossi/Minimax-H3-SingularityV3-x-10ErosMax-Ref2VA/resolve/main/Minimax-h3_SingularityV3_x_10ErosMaxRaw_ref2va_pruned_int8_convrot.safetensors) |
 
 #### Sulphur3 + 10Eros-Max Merges (OliviaRossi)
 
@@ -631,6 +643,27 @@ Distilled / rotated / Nunchaku-packed checkpoints that need a **custom loader no
 | FastVideo INT8→NVFP4 (LoboForge) | ![nvfp4][badge-nvfp4] | NVFP4 | 14.5 GB | NVFP4 (Blackwell SM120) | [![][gh-LoboForge]](https://huggingface.co/LoboForge/minimax-h3-fastvideo-nvfp4/resolve/main/minimax_h3_fastvideo_vsa_datafree_1300step_4step_nvfp4.safetensors) |
 | Nunchaku-Lite NVFP4 (rootonchair) | ![nvfp4][badge-nvfp4] | SVDQuant NVFP4 (Nunchaku Lite) | ~19 GB | Diffusers / [Nunchaku Lite](https://github.com/mit-han-lab/nunchaku) | [![][gh-rootonchair]](https://huggingface.co/rootonchair/MiniMax-H3-nunchaku-lite-nvfp4) |
 | Nunchaku-Lite INT4 (rootonchair) | ![int4][badge-int4] | SVDQuant INT4 (Nunchaku Lite) | ~18.4 GB | Diffusers / [Nunchaku Lite](https://github.com/mit-han-lab/nunchaku) | [![][gh-rootonchair]](https://huggingface.co/rootonchair/MiniMax-H3-nunchaku-lite-int4) |
+
+#### QuantFunc 4-bit (INT4 v3 / NVFP4)
+
+INT4, NVFP4 and INT8 ConvRot quantized FL2VA / Ref2VA checkpoints plus matching 4-bit video VAEs — [QuantFunc](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit). ⚠️ Needs [ComfyUI-QuantFunc](https://github.com/QuantFunc/ComfyUI-QuantFunc) or the QuantFunc Python SDK — not stock loaders. MiniMax H3 Community License.
+
+| Checkpoint | Precision | Size | Download |
+| :--- | :---: | :---: | :--- |
+| FL2VA 4-step | ![int4][badge-int4] | 10.57 GB | [![][gh-QuantFunc]](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit/resolve/main/minimax_h3_fl2va_4step_quantfunc_int4.safetensors) |
+| FL2VA 6-step | ![int4][badge-int4] | 10.57 GB | [![][gh-QuantFunc]](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit/resolve/main/minimax_h3_fl2va_6step_quantfunc_int4.safetensors) |
+| Ref2VA 4-step | ![int4][badge-int4] | 10.57 GB | [![][gh-QuantFunc]](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit/resolve/main/minimax_h3_ref2va_4step_quantfunc_int4.safetensors) |
+| Ref2VA 6-step | ![int4][badge-int4] | 10.57 GB | [![][gh-QuantFunc]](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit/resolve/main/minimax_h3_ref2va_6step_quantfunc_int4.safetensors) |
+| FL2VA 4-step · NVFP4 | ![nvfp4][badge-nvfp4] | 11.67 GB | [![][gh-QuantFunc]](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit/resolve/main/minimax_h3_fl2va_4step_quantfunc_nvfp4.safetensors) |
+| FL2VA 6-step · NVFP4 | ![nvfp4][badge-nvfp4] | 11.67 GB | [![][gh-QuantFunc]](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit/resolve/main/minimax_h3_fl2va_6step_quantfunc_nvfp4.safetensors) |
+| Ref2VA 4-step · NVFP4 | ![nvfp4][badge-nvfp4] | 11.67 GB | [![][gh-QuantFunc]](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit/resolve/main/minimax_h3_ref2va_4step_quantfunc_nvfp4.safetensors) |
+| Ref2VA 6-step · NVFP4 | ![nvfp4][badge-nvfp4] | 11.67 GB | [![][gh-QuantFunc]](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit/resolve/main/minimax_h3_ref2va_6step_quantfunc_nvfp4.safetensors) |
+| Fast VAE 24L | ![int4][badge-int4] | 1.12 GB | [![][gh-QuantFunc]](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit/resolve/main/minimax_h3_fast_vae_24L_quantfunc_int4.safetensors) |
+| Fast VAE 24L · NVFP4 | ![nvfp4][badge-nvfp4] | 1.21 GB | [![][gh-QuantFunc]](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit/resolve/main/minimax_h3_fast_vae_24L_quantfunc_nvfp4.safetensors) |
+| Video VAE 36L | ![int4][badge-int4] | 1.50 GB | [![][gh-QuantFunc]](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit/resolve/main/minimax_h3_video_vae_36L_quantfunc_int4.safetensors) |
+| Video VAE 36L · NVFP4 | ![nvfp4][badge-nvfp4] | 1.63 GB | [![][gh-QuantFunc]](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit/resolve/main/minimax_h3_video_vae_36L_quantfunc_nvfp4.safetensors) |
+
+*Also ships FL2VA 6-step / Ref2VA 4-step / Ref2VA 6-step INT8 ConvRot DiTs (19.53 GB), an INT8 Fast VAE (2.20 GB) and BF16 Flex adapters (1.82 GB each).*
 
 #### Mixed Quantization (taxexempt)
 

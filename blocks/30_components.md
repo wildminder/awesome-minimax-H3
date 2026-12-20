@@ -91,6 +91,17 @@ Neural latent-space upscaler for MiniMax H3 video generation by [LBH-123-AI](htt
 | NEXORA FP16 · 400 steps | ![fp16][badge-fp16] | 691 MB | [![][gh-Asirus]](https://huggingface.co/Asirus/Minimax-H3-Latent-Upscaler-BF16-MAXQUALITY/resolve/main/Minimax_h3_NEXORA_LatentUpscaler_FP16_Steps400.safetensors) |
 | NEXORA FP16 · 6056 steps | ![fp16][badge-fp16] | 691 MB | [![][gh-Asirus]](https://huggingface.co/Asirus/Minimax-H3-Latent-Upscaler-BF16-MAXQUALITY/resolve/main/Minimax_h3_NEXORA_LatentUpscaler_FP16_Steps6056.safetensors) |
 
+<p id="tupscaler" align="center">· · · · · · · · · · · · · ·</p>
+
+### ▣ Temporal Latent Upscaler (HyRo34)
+
+Single-pass 4x temporal latent upscaler for H3 that repairs fast-motion smear and ghosting in latent space. Pairs with the [H3 Temporal Latent Upscaler](https://github.com/HyRo34/Minimax-H3-Temporal-Latent-Upscaler) node pack (`v2.0.0+`). CC BY-NC 4.0.
+
+| Component | Precision | Size | Download |
+| :--- | :---: | :---: | :--- |
+| Temporal Upscaler 4x · V2 | ![bf16][badge-bf16] | 659.0 MB | [![][gh-BobMcoy]](https://huggingface.co/BobMcoy/MinimaxH3_Temporal_Upscaler4x/resolve/main/minimax_h3_temporal_upscaler_4x_desmear_v2_bf16.safetensors) |
+| Temporal Upscaler 4x · V1 | ![bf16][badge-bf16] | 658.6 MB | [![][gh-BobMcoy]](https://huggingface.co/BobMcoy/MinimaxH3_Temporal_Upscaler4x/resolve/main/minimax_h3_temporal_upscaler_4x_desmear_v1_bf16.safetensors) |
+
 <p id="controlnet" align="center">· · · · · · · · · · · · · ·</p>
 
 ### ▣ Fun-ControlNet Union 2.0 (alibaba-pai)

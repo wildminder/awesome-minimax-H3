@@ -29,6 +29,7 @@ A curated list of models, text encoders, quants, and tools for the MiniMax-H3 om
   * [Image VAE (Mamad8)](#cliproj)
   * [Clip Projection (ClipProj)](#cliproj)
   * [Mixed-Resolution Maps](#mpeg)
+  * [Temporal Latent Upscaler](#tupscaler)
 * [LoRA](#lora)
   * [All LoRAs](#lora)
   * [RefMods](#refmods)
@@ -620,9 +621,19 @@ Accelerated FL2VA/Ref2VA hybrid checkpoint with DMAD and PDMD distillation baked
 | Hybrid DMAD/PDMD · INT8 ConvRot | ![int8][badge-int8] | 18.89 GB | [![][gh-OliviaRossi]](https://huggingface.co/OliviaRossi/Minimax-H3-Hybrid-DMAD-PDMD/resolve/main/Minimax-H3-Hybrid-DMAD-PDMD_int8.safetensors) |
 | Hybrid DMAD/PDMD · W6A8_G32 | ![w6a8][badge-w6a8] | 14.81 GB | [![][gh-OliviaRossi]](https://huggingface.co/OliviaRossi/Minimax-H3-Hybrid-DMAD-PDMD/resolve/main/Minimax-H3-Hybrid-DMAD-PDMD_w6a8_g32.safetensors) |
 
+#### Singularity V3 (DataifyResearch)
+
+**Singularity V3** — Ref2VA fine-tune by AIGC-Singularity and the Dataify team with selected FL2VA layers merged in; aimed at combat, camera work, character performance and audio. ⚠️ MiniMax H3 Community License with territorial restrictions. [Repo](https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3)
+
+| Checkpoint | Precision | Size | Download |
+| :--- | :---: | :---: | :--- |
+| Singularity ref2va v3 | ![bf16][badge-bf16] | 61.73 GB | [![][gh-DataifyResearch]](https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3/resolve/main/Minimax-h3_Singularity_ref2va_v3_bf16.safetensors) |
+| Singularity ref2va v3 | ![int8][badge-int8] | 31.67 GB | [![][gh-DataifyResearch]](https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3/resolve/main/Minimax-h3_Singularity_ref2va_v3_int8.safetensors) |
+| Singularity ref2va v3 · pruned | ![int8][badge-int8] | 19.53 GB | [![][gh-DataifyResearch]](https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3/resolve/main/Minimax-h3_Singularity_ref2va_v3_pruned_int8.safetensors) |
+
 #### PRISM — Singularity × 10Eros-Max (OliviaRossi)
 
-**PRISM** — weight-space merge of WarmBloodAban's Singularity V2 BF16 with TenStrip's 10Eros-Max 8-step TURBO beta6/beta7 BF16 via a custom PRISM-v2 algorithm — [OliviaRossi](https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM). The int8 / w6a8 builds carry `pruned: curve_rank8` in `__metadata__`; the fp16 build carries only the merge provenance. ⚠️ Requires the companion `adaln_affine.safetensors` side-file; one source is the NSFW 10Eros-Max graft; the fp16 `__metadata__` names beta6 while `merge_recipe.json` names beta7 as source_b. The int8HQ PikaFlex / beta7 builds reference a `FastH3_Omni_support_bf16.safetensors` side-file that is **not shipped** in the repo. [CivitAI mirror](https://civitai.red/models/3019421).
+**PRISM** — weight-space merge of WarmBloodAban's Singularity V2 BF16 with TenStrip's 10Eros-Max 8-step TURBO beta6/beta7 BF16 via a custom PRISM-v2 algorithm — [OliviaRossi](https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM). The int8 / w6a8 builds carry `pruned: curve_rank8` in `__metadata__`; the fp16 build carries only the merge provenance. ⚠️ Requires the companion `adaln_affine.safetensors` side-file; one source is the NSFW 10Eros-Max graft; the fp16 `__metadata__` names beta6 while `merge_recipe.json` names beta7 as source_b. The int8HQ PikaFlex / beta7 builds reference a `FastH3_Omni_support_bf16.safetensors` side-file that is **not shipped** in the repo. [CivitAI mirror](https://civitai.red/models/3019421). A newer **Singularity V3 x 10Eros-Max Raw** Ref2VA merge ships pruned BF16 and INT8 ConvRot builds with no turbo LoRA baked in.
 
 | Checkpoint | Precision | Size | Download |
 | :--- | :---: | :---: | :--- |
@@ -636,6 +647,8 @@ Accelerated FL2VA/Ref2VA hybrid checkpoint with DMAD and PDMD distillation baked
 | PikaFlex 1.00 int8HQ | ![int8][badge-int8] | 21.32 GB | [![][gh-OliviaRossi]](https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM/resolve/main/10Eros_Max_SingularityV2_PikaFlex_1.00_int8HQ.safetensors) |
 | 8step TURBO beta7 int8HQ | ![int8][badge-int8] | 21.32 GB | [![][gh-OliviaRossi]](https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM/resolve/main/10Eros_Max_h3_8stepTURBO_beta7_SingularityV2_int8HQ.safetensors) |
 | TURBO-hybrid beta5 v1.3 int8 | ![int8][badge-int8] | 19.53 GB | [![][gh-OliviaRossi]](https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM/resolve/main/10Eros_Max_h3_TURBO-hybrid_beta5_Singularity_v1.3_int8.safetensors) |
+| SingularityV3 x 10ErosMax Raw · pruned BF16 | ![bf16][badge-bf16] | 37.54 GB | [![][gh-OliviaRossi]](https://huggingface.co/OliviaRossi/Minimax-H3-SingularityV3-x-10ErosMax-Ref2VA/resolve/main/Minimax-h3_SingularityV3_x_10ErosMaxRaw_ref2va_pruned_bf16.safetensors) |
+| SingularityV3 x 10ErosMax Raw · pruned INT8 ConvRot | ![int8][badge-int8] | 19.61 GB | [![][gh-OliviaRossi]](https://huggingface.co/OliviaRossi/Minimax-H3-SingularityV3-x-10ErosMax-Ref2VA/resolve/main/Minimax-h3_SingularityV3_x_10ErosMaxRaw_ref2va_pruned_int8_convrot.safetensors) |
 
 #### Sulphur3 + 10Eros-Max Merges (OliviaRossi)
 
@@ -686,6 +699,27 @@ Distilled / rotated / Nunchaku-packed checkpoints that need a **custom loader no
 | FastVideo INT8→NVFP4 (LoboForge) | ![nvfp4][badge-nvfp4] | NVFP4 | 14.5 GB | NVFP4 (Blackwell SM120) | [![][gh-LoboForge]](https://huggingface.co/LoboForge/minimax-h3-fastvideo-nvfp4/resolve/main/minimax_h3_fastvideo_vsa_datafree_1300step_4step_nvfp4.safetensors) |
 | Nunchaku-Lite NVFP4 (rootonchair) | ![nvfp4][badge-nvfp4] | SVDQuant NVFP4 (Nunchaku Lite) | ~19 GB | Diffusers / [Nunchaku Lite](https://github.com/mit-han-lab/nunchaku) | [![][gh-rootonchair]](https://huggingface.co/rootonchair/MiniMax-H3-nunchaku-lite-nvfp4) |
 | Nunchaku-Lite INT4 (rootonchair) | ![int4][badge-int4] | SVDQuant INT4 (Nunchaku Lite) | ~18.4 GB | Diffusers / [Nunchaku Lite](https://github.com/mit-han-lab/nunchaku) | [![][gh-rootonchair]](https://huggingface.co/rootonchair/MiniMax-H3-nunchaku-lite-int4) |
+
+#### QuantFunc 4-bit (INT4 v3 / NVFP4)
+
+INT4, NVFP4 and INT8 ConvRot quantized FL2VA / Ref2VA checkpoints plus matching 4-bit video VAEs — [QuantFunc](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit). ⚠️ Needs [ComfyUI-QuantFunc](https://github.com/QuantFunc/ComfyUI-QuantFunc) or the QuantFunc Python SDK — not stock loaders. MiniMax H3 Community License.
+
+| Checkpoint | Precision | Size | Download |
+| :--- | :---: | :---: | :--- |
+| FL2VA 4-step | ![int4][badge-int4] | 10.57 GB | [![][gh-QuantFunc]](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit/resolve/main/minimax_h3_fl2va_4step_quantfunc_int4.safetensors) |
+| FL2VA 6-step | ![int4][badge-int4] | 10.57 GB | [![][gh-QuantFunc]](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit/resolve/main/minimax_h3_fl2va_6step_quantfunc_int4.safetensors) |
+| Ref2VA 4-step | ![int4][badge-int4] | 10.57 GB | [![][gh-QuantFunc]](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit/resolve/main/minimax_h3_ref2va_4step_quantfunc_int4.safetensors) |
+| Ref2VA 6-step | ![int4][badge-int4] | 10.57 GB | [![][gh-QuantFunc]](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit/resolve/main/minimax_h3_ref2va_6step_quantfunc_int4.safetensors) |
+| FL2VA 4-step · NVFP4 | ![nvfp4][badge-nvfp4] | 11.67 GB | [![][gh-QuantFunc]](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit/resolve/main/minimax_h3_fl2va_4step_quantfunc_nvfp4.safetensors) |
+| FL2VA 6-step · NVFP4 | ![nvfp4][badge-nvfp4] | 11.67 GB | [![][gh-QuantFunc]](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit/resolve/main/minimax_h3_fl2va_6step_quantfunc_nvfp4.safetensors) |
+| Ref2VA 4-step · NVFP4 | ![nvfp4][badge-nvfp4] | 11.67 GB | [![][gh-QuantFunc]](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit/resolve/main/minimax_h3_ref2va_4step_quantfunc_nvfp4.safetensors) |
+| Ref2VA 6-step · NVFP4 | ![nvfp4][badge-nvfp4] | 11.67 GB | [![][gh-QuantFunc]](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit/resolve/main/minimax_h3_ref2va_6step_quantfunc_nvfp4.safetensors) |
+| Fast VAE 24L | ![int4][badge-int4] | 1.12 GB | [![][gh-QuantFunc]](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit/resolve/main/minimax_h3_fast_vae_24L_quantfunc_int4.safetensors) |
+| Fast VAE 24L · NVFP4 | ![nvfp4][badge-nvfp4] | 1.21 GB | [![][gh-QuantFunc]](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit/resolve/main/minimax_h3_fast_vae_24L_quantfunc_nvfp4.safetensors) |
+| Video VAE 36L | ![int4][badge-int4] | 1.50 GB | [![][gh-QuantFunc]](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit/resolve/main/minimax_h3_video_vae_36L_quantfunc_int4.safetensors) |
+| Video VAE 36L · NVFP4 | ![nvfp4][badge-nvfp4] | 1.63 GB | [![][gh-QuantFunc]](https://huggingface.co/QuantFunc/Minimax-H3-Quantfunc-4bit/resolve/main/minimax_h3_video_vae_36L_quantfunc_nvfp4.safetensors) |
+
+*Also ships FL2VA 6-step / Ref2VA 4-step / Ref2VA 6-step INT8 ConvRot DiTs (19.53 GB), an INT8 Fast VAE (2.20 GB) and BF16 Flex adapters (1.82 GB each).*
 
 #### Mixed Quantization (taxexempt)
 
@@ -1047,6 +1081,17 @@ Neural latent-space upscaler for MiniMax H3 video generation by [LBH-123-AI](htt
 | NEXORA FP16 · 400 steps | ![fp16][badge-fp16] | 691 MB | [![][gh-Asirus]](https://huggingface.co/Asirus/Minimax-H3-Latent-Upscaler-BF16-MAXQUALITY/resolve/main/Minimax_h3_NEXORA_LatentUpscaler_FP16_Steps400.safetensors) |
 | NEXORA FP16 · 6056 steps | ![fp16][badge-fp16] | 691 MB | [![][gh-Asirus]](https://huggingface.co/Asirus/Minimax-H3-Latent-Upscaler-BF16-MAXQUALITY/resolve/main/Minimax_h3_NEXORA_LatentUpscaler_FP16_Steps6056.safetensors) |
 
+<p id="tupscaler" align="center">· · · · · · · · · · · · · ·</p>
+
+### ▣ Temporal Latent Upscaler (HyRo34)
+
+Single-pass 4x temporal latent upscaler for H3 that repairs fast-motion smear and ghosting in latent space. Pairs with the [H3 Temporal Latent Upscaler](https://github.com/HyRo34/Minimax-H3-Temporal-Latent-Upscaler) node pack (`v2.0.0+`). CC BY-NC 4.0.
+
+| Component | Precision | Size | Download |
+| :--- | :---: | :---: | :--- |
+| Temporal Upscaler 4x · V2 | ![bf16][badge-bf16] | 659.0 MB | [![][gh-BobMcoy]](https://huggingface.co/BobMcoy/MinimaxH3_Temporal_Upscaler4x/resolve/main/minimax_h3_temporal_upscaler_4x_desmear_v2_bf16.safetensors) |
+| Temporal Upscaler 4x · V1 | ![bf16][badge-bf16] | 658.6 MB | [![][gh-BobMcoy]](https://huggingface.co/BobMcoy/MinimaxH3_Temporal_Upscaler4x/resolve/main/minimax_h3_temporal_upscaler_4x_desmear_v1_bf16.safetensors) |
+
 <p id="controlnet" align="center">· · · · · · · · · · · · · ·</p>
 
 ### ▣ Fun-ControlNet Union 2.0 (alibaba-pai)
@@ -1133,6 +1178,7 @@ LoRA adapters for MiniMax-H3, organized by type. Trigger words live in the descr
 | Insta / TikTok Aesthetics | ![Style][ltype-style] | Polished social-media look — skin smoothing, vibrant grade, trendy framing. | 310 MB | [![][gh-vpakarinen]](https://huggingface.co/vpakarinen/insta-tiktok-aesthetics-h3-lora) |
 | Singularity (extract) | ![Style][ltype-style] | Unofficial LoRA extract of WarmBloodAban's [Singularity](https://huggingface.co/WarmBloodAban/Minimax-h3_Singularity) checkpoint; intense — use ≤0.5. TenStrip defers to an official release. | 625 MB · 1.19 GB | [![][gh-TenStrip]](https://huggingface.co/TenStrip/Minimax-h3_Singularity-Lora) ┊ [![][gh-RunningHubAI]](https://huggingface.co/RunningHubAI/rh-minimax-h3-singularity-64-fro95-lora/resolve/main/Minimax-h3_Singularity_64-fro95_lora.safetensors) |
 | Singularity V2 style | ![Style][ltype-style] | Singularity V2 style LoRA (average rank 351); RunningHub mirror. | 3.07 GB | [![][gh-RunningHubAI]](https://huggingface.co/RunningHubAI/rh-minimax-h3-singularity-v2-lora-avg-rank-351-bf16.safetensors-lora/resolve/main/minimax_h3_singularity_v2_lora_avg_rank_351_bf16.safetensors) |
+| Singularity V3 LoRA | ![Style][ltype-style] | Singularity V3 training as LoRAs for existing H3 transformers; strength 1.0, tested on Comfy-Org INT8. | 22.8–591.6 MB | [![][gh-WAS]](https://huggingface.co/WAS/Minimax-h3_Singularity_v3_lora) |
 | Claymation Style | ![Style][ltype-style] | Hand-sculpted plasticine / stop-motion look. Trigger `claymation`; **0.8–1.0**; live adapter on `minimax_h3_fl2va_pruned_int8_convrot`, never merged. ⚠️ Trained on stills — the look transfers, stop-motion cadence does not. | 148 MB | [![][gh-akhaliq]](https://huggingface.co/akhaliq/MiniMax-H3-Claymation-Style-LoRA) |
 | 2D Anime Style | ![Style][ltype-style] | Flat **2D anime cel-shading** — clean line art, vibrant colour. Trigger `2danime`; **0.8–1.0**; live adapter on `minimax_h3_fl2va_pruned_int8_convrot`, never merged. ⚠️ Wallpaper-derived — scenery transfers, faces and anime motion do not. | 148 MB | [![][gh-akhaliq]](https://huggingface.co/akhaliq/MiniMax-H3-Anime-2D-Style-LoRA) |
 | PixelTune v3 | ![Style][ltype-style] | Pixel-art LoRA for **4× nearest-neighbour grids** — declare the native canvas and generate at 4× (128×128 → 512×512); strength 1.0. ⚠️ **Experimental** — a 1000-step checkpoint of a planned 5000-step run. Exact pixels and palette need a separate postprocessor. | 591 MB | [![][gh-ij]](https://huggingface.co/ij/PixelTune-MiniMax-H3-LoRA) |
@@ -1144,6 +1190,8 @@ LoRA adapters for MiniMax-H3, organized by type. Trigger words live in the descr
 | Wushu Action v7 | ![Motion][ltype-motion] | Current **E3** build; trigger `wushu_action`; pairs with Combat Base V2 / Motion Continuity Repair; ~25 steps on the int8 base. | 569 MB | [![][gh-Jojocodex]](https://huggingface.co/Jojocodex/wushu-action-v7-minimax-h3-fl2va-ref2va-lora) |
 | Wushu Action v8 | ![Motion][ltype-motion] | Movement / force-transfer trainer from untextured three-view mannequin animation — white-mannequin/black-void output is by design. Trigger `wushu_action` must lead the prompt; 0.6–0.8 for real scenes, 0.9–1.0 for reference sheets. Limits: 1.3–3 s clips, single person. | 569 MB | [![][gh-Jojocodex]](https://huggingface.co/Jojocodex/wushu-action-v7-minimax-h3-fl2va-ref2va-lora) |
 | Better Human Motion | ![Motion][ltype-motion] | Natural, consistent human movement (gait, gesture, weight shift); strength 0.4–0.8. | 296 MB | [![][gh-vpakarinen]](https://huggingface.co/vpakarinen/better-human-motion-h3-lora) ┊ [![][badge-civitai]](https://civitai.red/models/2734359) |
+| Silent Acting | ![Motion][ltype-motion] | Silent-acting performance — mime, gestures and direct-to-camera reactions without dialogue. ⚠️ Gated (manual approval); MiniMax H3 Community License. | 568.8 MB | [![][gh-SOLRICKS]](https://huggingface.co/SOLRICKS/Silent-Acting-MiniMax-H3) |
+| Natural Facial Motion | ![Motion][ltype-motion] | Natural facial expressions and micro-expressions for T2V / I2V. ⚠️ Gated (manual approval); MiniMax H3 Community License. | 568.8 MB | [![][gh-SOLRICKS]](https://huggingface.co/SOLRICKS/Natural-Facial-Motion-MiniMax-H3) |
 | Motion Enhancer (4/8-step) | ![Motion][ltype-motion] ![NSFW][ltype-nsfw] | NSFW motion enhancer stacked on LightX2V's distilled FL2V turbo LoRA; **two files** — 4-step (1.31 GB) and 8-step (1.86 GB, the original). ⚠️ No trigger word or recommended strength documented. | 1.31 GB · 1.86 GB | [![][gh-rzgar]](https://huggingface.co/rzgar/minimax-h3_fl2v_8Step_motion_enhancer) |
 | Motion Adapter | ![Motion][ltype-motion] | Fast-motion repair for the de-rope pass of [ComfyUI-MAINodes](https://github.com/matlowai/ComfyUI-MAINodes) — not a general-purpose motion LoRA. Apply to the de-rope pass only, stock `LoraLoaderModelOnly`, strength 1.0 / 0.75. | 63 MB each | [![][gh-MATLOWAI]](https://huggingface.co/MATLOWAI/MiniMax-H3-Motion-Adapter) |
 | Icy Twerk Pro MAX | ![Motion][ltype-motion] ![NSFW][ltype-nsfw] | Volleyball-scene twerking motion LoRA; trigger `icytwerk`. | 148 MB | [![][gh-0001hmnt]](https://huggingface.co/0001hmnt/MinimaxH3_LoRa_Icy_Twerk_Pro_MAX/resolve/main/MinimaxH3_IcyTwerkPROmaxV2.safetensors) |
@@ -1156,7 +1204,8 @@ LoRA adapters for MiniMax-H3, organized by type. Trigger words live in the descr
 | ORB360 CardSpin | ![Camera][ltype-camera] | Ref2VA orbit / card-spin: `ORB360_CW` orbits a frozen subject 360°; `ORB360_CARDSPIN` spins the photo like a thin card. Model-only LoRA node at 1.0; one reference image + a `prompts/` caption. | 569 MB | [![][gh-MATLOWAI]](https://huggingface.co/MATLOWAI/MiniMax-H3-ORB360-CardSpin) |
 | ReFrame Video Inpainting | ![Utility][ltype-utility] | Ref2VA re-framing — fills grey (RGB 128) gaps left by moved or reframed subjects. ⚠️ Needs the ReFrameVideo editor and its ComfyUI-Reframe nodes; community licence excludes EU/UK/KR/US. | 568.8 MB | [![][gh-VoidEclipseAI]](https://huggingface.co/VoidEclipseAI/MiniMax-H3-ReFrame-VideoInpainting-LoRA/resolve/main/ReFrameVideo-H3-LoRA-v1.safetensors) |
 | Variable Clock | ![Motion][ltype-motion] | Variable frame-rate timing LoRAs for slow motion and hold clips; seven Stage-2 clock variants. ⚠️ Needs the experimental MAINodes `exp-stage2-rys` branch. | 235–284 MB | [![][gh-MATLOWAI]](https://huggingface.co/MATLOWAI/MiniMax-H3-Variable-Clock) |
-| AnimateDiff V2 | ![Motion][ltype-motion] | AnimateDiff-style surreal motion with H3's photographic look; 17-checkpoint source archive. Trigger `AnimateDiff, `; ⚠️ flagship adapter in the companion release repo. | 90.3 MB | [![][gh-kentskooking]](https://huggingface.co/kentskooking/MiniMax-H3-AnimateDiff-V2-Source) |
+| AnimateDiff V2 | ![Motion][ltype-motion] | AnimateDiff-style surreal motion with H3's photographic look; 17-checkpoint source archive. Trigger `AnimateDiff, `; ⚠️ flagship adapter in the companion release repo. | 90.3 MB | [![][gh-kentskooking]](https://huggingface.co/kentskooking/MiniMax-H3-AnimateDiff-V2-Source) ┊ [![][gh-kentskooking]](https://huggingface.co/kentskooking/MiniMax-H3-Motion-LoRAs/resolve/main/H3_AnimateDiff_V2_768.safetensors) |
+| Anim2D Motion V1 | ![Motion][ltype-motion] | Classic 2D animation motion — smears, squash-and-stretch and snappy arcs. Trigger `Anim2D, `; ⚠️ quantized bases need `H3ExperimentsBypassLoRA`; bundled workflows. | 90.3 MB | [![][gh-kentskooking]](https://huggingface.co/kentskooking/MiniMax-H3-Motion-LoRAs/resolve/main/H3_Anim2D_Motion_V1_768.safetensors) |
 | Turnaround | ![Utility][ltype-utility] | One reference + one instruction → five progressively rotated views of the subject in a single pass. | 60 MB | [![][gh-matlod]](https://huggingface.co/matlod/minimax-h3-turnaround) |
 | Five View | ![Utility][ltype-utility] | Multi-angle character sheet — five views of a subject in one pass; RunningHub-hosted, runs locally. | 60 MB | [![][gh-RunningHubAI]](https://huggingface.co/RunningHubAI/rh-minimax-h3-five-view-512-s1500.safetensors-lora) |
 | Digicam Realism Improve | ![Style][ltype-style] | Camera-simulation realism — sensor noise and a photographic look; RunningHub-hosted, no trigger word documented. | 148 MB | [![][gh-RunningHubAI]](https://huggingface.co/RunningHubAI/rh-minimax-h3-digicam-realism-improve-lora) |
@@ -1429,6 +1478,7 @@ LoRAs for the **image-only** H3-Image builds ([P-H3-Image](https://huggingface.c
 | Woodland Camo BDU | ![Character][ltype-character] | Woodland-camo uniform; trigger `Woodland Camo BDU`. Also reported to work in H3 video. | 295.8 MB | [![][badge-civitai]](https://civitai.red/models/3054134) |
 | Sweet Butter Cookie Style | ![Style][ltype-style] ![NSFW][ltype-nsfw] |  ⚠️ NSFW — turns photos or renders into a cookie-like style while keeping the composition. | 147.9 MB | [![][badge-civitai]](https://civitai.red/models/3035952) |
 | DC Dark Fantasy Style 4 | ![Style][ltype-style] | Dark-fantasy, grainy retro look for H3 Image; trigger `dcd@rkf@ntsy`. | 295.8 MB | [![][badge-civitai]](https://civitai.red/models/2993912) |
+| D41Z3N | ![Style][ltype-style] | Style LoRA for H3 Image; trigger `D41Z3N`. | 147.9 MB | [![][badge-civitai]](https://civitai.red/models/3086227) |
 
 ### ▣ RefMods
 
@@ -1543,11 +1593,12 @@ Multi-LoRA repositories — browsing pointers, not enumerated here. ⚠️ marks
 | [SOLRICKS Upscaler](https://github.com/SOLRICKS/comfyui-solricks) | SOLRICKS | ![Upscaling][cat-upscale] | Upscales an H3 video through a latent upscaler plus an INT8 refiner; also ships anti-aliasing nodes. |
 | [Banzhang All](https://github.com/alinuo666/ComfyUI-Banzhang-All) | alinuo666 | ![Conditioning][cat-cond] | Chinese-language H3 node pack: three-pass sampling, multi-segment chaining, director studio and VRAM tools. ⚠️ Chinese UI; needs a full ComfyUI restart. GPL-3.0. |
 | [ComfyUI-H3-Text-Encoders](https://github.com/alisson-anjos/ComfyUI-H3-Text-Encoders) | alisson-anjos | ![Prompt][cat-prompt] | Plato's Key calibration and encoder loading for Qwen / Gemma / Inkling text encoders on H3; six workflows. ⚠️ GPL-3.0. |
-| [H3 Temporal Latent Upscaler](https://github.com/HyRo34/Minimax-H3-Temporal-Latent-Upscaler) | HyRo34 | ![Upscaling][cat-upscale] | Adaptive temporal repair and joint spatial latent upscaling for H3; two workflows. |
+| [H3 Temporal Latent Upscaler](https://github.com/HyRo34/Minimax-H3-Temporal-Latent-Upscaler) | HyRo34 | ![Upscaling][cat-upscale] | Adaptive temporal repair and joint spatial latent upscaling for H3; four workflows. |
 | [BetterRef](https://github.com/yaoliliu/BetterRef) | yaoliliu | ![Conditioning][cat-cond] | Multi-character references with editable role masks for native MiniMax H3 Image. |
 | [H3-ReTime](https://github.com/Alex240z/ComfyUI-H3-ReTime) | Alex240z | ![Upscaling][cat-upscale] | Temporal upscale from four images per latent to one for clearer H3 motion. |
 | [H3Anim](https://github.com/Ercelcan/Comfyui-H3Anim) | Ercelcan | ![Conditioning][cat-cond] | H3 animation generation with transparency and sprite-sheet export. |
 | [RAMP](https://github.com/WASasquatch/ramp-comfyui) | WASasquatch | ![Conditioning][cat-cond] | Per-reference attention strength for H3 picture, video and audio references. MIT. |
+| [H3 Mask Acceleration](https://github.com/knoic/ComfyUI-H3-MaskAcceleration) | knoic | ![Acceleration][cat-accel] | Mask-aware token thinning for masked H3 video edits — skips far-background tokens in middle blocks while protecting moving subjects. No extra weights; no licence declared. |
 
 ### ▣ Special Stuff
 
@@ -1587,13 +1638,22 @@ Multi-LoRA repositories — browsing pointers, not enumerated here. ⚠️ marks
 
 * **MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA** ([lightx2v](https://huggingface.co/lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA)) — 27B FL2VA twin (12 shards, no MTP, 51.0 GiB), text + optional first/last frame. ⚠️ No `LICENSE` file shipped in the repo.
 
-* **Gemma4-12B-H3-Prompt-Extend** ([Wuli-art](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend)) — Gemma4-12B prompt rewriter for H3 FL2VA / Ref2VA. ⚠️ Needs separate ComfyUI workflows, not a drop-in text encoder. Apache-2.0.
+* **Gemma4-H3-Prompt-Extend (12B & E4B)** ([Wuli-art](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend)) — Gemma4 prompt rewriter for H3 FL2VA / Ref2VA; 12B-IT, 12B-IT Abliterated and E4B-IT builds. ⚠️ Needs separate ComfyUI workflows, not a drop-in text encoder. Apache-2.0.
 
   | Format | Precision | Size | Download |
   | :--- | :---: | :--- | :--- |
-  | BF16 | ![bf16][badge-bf16] | 22.31 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_12b_h3_pe_bf16.safetensors) |
-  | FP8 | ![fp8][badge-fp8] | 12.11 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_12b_h3_pe_fp8_scaled.safetensors) |
-  | INT8 | ![int8][badge-int8] | 12.13 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_12b_h3_pe_int8.safetensors) |
+  | 12B · BF16 | ![bf16][badge-bf16] | 22.31 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_12b_h3_pe_bf16.safetensors) |
+  | 12B · FP8 | ![fp8][badge-fp8] | 12.11 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_12b_h3_pe_fp8_scaled.safetensors) |
+  | 12B · INT8 | ![int8][badge-int8] | 12.13 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_12b_h3_pe_int8.safetensors) |
+  | 12B Abliterated · BF16 | ![bf16][badge-bf16] | 22.31 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_12b_it_Abliterated_h3_pe_bf16.safetensors) |
+  | 12B Abliterated · FP8 | ![fp8][badge-fp8] | 12.11 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_12b_it_Abliterated_h3_pe_fp8_scaled.safetensors) |
+  | 12B Abliterated · INT8 | ![int8][badge-int8] | 12.13 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_12b_it_Abliterated_h3_pe_int8.safetensors) |
+  | E4B · BF16 | ![bf16][badge-bf16] | 14.82 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_e4b_h3_pe_bf16.safetensors) |
+  | E4B · FP8 | ![fp8][badge-fp8] | 11.19 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_e4b_h3_pe_fp8_scaled.safetensors) |
+  | E4B · INT8 | ![int8][badge-int8] | 11.20 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_e4b_h3_pe_int8.safetensors) |
+  | E4B Abliterated · BF16 | ![bf16][badge-bf16] | 14.82 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_e4b_it_Abliterated_h3_pe_bf16.safetensors) |
+  | E4B Abliterated · FP8 | ![fp8][badge-fp8] | 11.19 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_e4b_it_Abliterated_h3_pe_fp8_scaled.safetensors) |
+  | E4B Abliterated · INT8 | ![int8][badge-int8] | 11.20 GB | [![][gh-Wuli--art]](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/resolve/main/gemma4_e4b_it_Abliterated_h3_pe_int8.safetensors) |
 
 * **Prompt Rewriter Qwen3.8-27B Ref2VA — abliterated oQ4e quants** — 27B Ref2VA rewriter with safety refusals removed, in Apple Silicon MLX quants with the MTP head kept. ⚠️ [oMLX](https://github.com/jundot/omlx) / MLX only; not loadable in ComfyUI or vLLM. No licence file shipped.
 
@@ -1711,6 +1771,7 @@ ComfyUI workflow templates and community graphs for MiniMax-H3, organized by gen
 | [MiniMax-H3-ComfyUI workflows (pack)](https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/tree/main/workflows) | Alissonerdx | Bundle | 19 graphs for the repo's LMS, style transfer, VFX edit, head swap, character swap and motion-transfer LoRAs, plus planner and image-swap variants. |
 | [SOLRICKS upscaler workflows (pack)](https://huggingface.co/SOLRICKS/MiniMax-H3-Upscaler/tree/main/SOLRICKS_MiniMaxH3_Workflows_T2V_I2V_FLF_Ref2V_V3_AllWorkflows) | SOLRICKS | Bundle | Five T2V / I2V / FLF / Ref2V / V2V graphs for the upscaler node. |
 | [H3 side-by-side chain](https://github.com/LucianoCirino/h3-side-by-side-chain) | LucianoCirino | Multi-shot | Character swaps by side-by-side latent pinning, chained with Geiru Context; two workflow JSONs. |
+| [Motion LoRAs workflows (pack)](https://huggingface.co/kentskooking/MiniMax-H3-Motion-LoRAs) | kentskooking | Bundle | Four graphs for Anim2D Motion V1 and AnimateDiff V2, including an 8-image loop and auto-prompt variant. |
 
 *Comfy-Org's original `templates/video_minimax_h3_*` T2V/I2V/R2V graphs were moved to `archived/` and are now API-based (Hailuo/Minimax API) templates — links above point to the archived JSONs.*
 
@@ -1866,6 +1927,10 @@ ComfyUI workflow templates and community graphs for MiniMax-H3, organized by gen
 [gh-kentskooking]: https://img.shields.io/badge/kentskooking-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-Agnes--AI]: https://img.shields.io/badge/Agnes--AI-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-HelioAI]: https://img.shields.io/badge/HelioAI-lightgrey?style=flat-square&logo=huggingface&logoColor=white
+[gh-BobMcoy]: https://img.shields.io/badge/BobMcoy-lightgrey?style=flat-square&logo=huggingface&logoColor=white
+[gh-QuantFunc]: https://img.shields.io/badge/QuantFunc-lightgrey?style=flat-square&logo=huggingface&logoColor=white
+[gh-DataifyResearch]: https://img.shields.io/badge/DataifyResearch-lightgrey?style=flat-square&logo=huggingface&logoColor=white
+[gh-WAS]: https://img.shields.io/badge/WAS-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [badge-civitai]: https://img.shields.io/badge/CivitAI-1976D2?style=flat-square
 
 [ltype-character]: https://img.shields.io/badge/Character-0077cc?style=flat-square
