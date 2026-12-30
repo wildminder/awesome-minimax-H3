@@ -148,6 +148,12 @@
 [gh-QuantFunc]: https://img.shields.io/badge/QuantFunc-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-DataifyResearch]: https://img.shields.io/badge/DataifyResearch-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [gh-WAS]: https://img.shields.io/badge/WAS-lightgrey?style=flat-square&logo=huggingface&logoColor=white
+[gh-SweetSmile]: https://img.shields.io/badge/SweetSmile-lightgrey?style=flat-square&logo=huggingface&logoColor=white
+[gh-MelloModels]: https://img.shields.io/badge/MelloModels-lightgrey?style=flat-square&logo=huggingface&logoColor=white
+[gh-nexurlabs]: https://img.shields.io/badge/nexurlabs-lightgrey?style=flat-square&logo=huggingface&logoColor=white
+[gh-inlineresearch]: https://img.shields.io/badge/inlineresearch-lightgrey?style=flat-square&logo=huggingface&logoColor=white
+[gh-indhic--ai]: https://img.shields.io/badge/indhic--ai-lightgrey?style=flat-square&logo=huggingface&logoColor=white
+[gh-PotatoForge]: https://img.shields.io/badge/PotatoForge-lightgrey?style=flat-square&logo=huggingface&logoColor=white
 [badge-civitai]: https://img.shields.io/badge/CivitAI-1976D2?style=flat-square
 
 [ltype-character]: https://img.shields.io/badge/Character-0077cc?style=flat-square

@@ -17,6 +17,10 @@ Separated VAE files for MiniMax-H3. The video VAE and audio VAE are required for
 | Audio VAE | ![dummy9996][gh-dummy9996] | ![bf16][badge-bf16] | 289 MB | [![][gh-dummy9996]](https://huggingface.co/dummy9996/minimax_h3_vae_fp8/resolve/main/minimax_h3_audio_vae_bf16.safetensors) |
 | Video VAE | ![dully3865][gh-dully3865] | ![fp16][badge-fp16] | 4.85 GB | [![][gh-dully3865]](https://huggingface.co/dully3865/Minimax_H3_seamless_anime_VAE/resolve/main/minimax_h3_video_vae_dully_seamless_v1_fp16.safetensors) |
 | Video VAE | ![dully3865][gh-dully3865] | ![int8][badge-int8] | 2.60 GB | [![][gh-dully3865]](https://huggingface.co/dully3865/Minimax_H3_seamless_anime_VAE/resolve/main/minimax_h3_video_vae_dully_seamless_v1_int8convrot.safetensors) |
+| CrispVAE enc+dec | ![indhic-ai][gh-indhic--ai] | ![int8][badge-int8] | 2.23 GB | [![][gh-indhic--ai]](https://huggingface.co/indhic-ai/MiniMax-H3-CrispVAE/resolve/main/minimax_h3_crispvae_enc_int8_convrot.safetensors) |
+| CrispVAE enc+dec | ![indhic-ai][gh-indhic--ai] | ![bf16][badge-bf16] | 3.73 GB | [![][gh-indhic--ai]](https://huggingface.co/indhic-ai/MiniMax-H3-CrispVAE/resolve/main/minimax_h3_crispvae_enc_bf16.safetensors) |
+| CrispVAE decoder | ![indhic-ai][gh-indhic--ai] | ![int8][badge-int8] | 1.56 GB | [![][gh-indhic--ai]](https://huggingface.co/indhic-ai/MiniMax-H3-CrispVAE/resolve/main/minimax_h3_crispvae_int8_convrot.safetensors) |
+| CrispVAE decoder | ![indhic-ai][gh-indhic--ai] | ![bf16][badge-bf16] | 3.05 GB | [![][gh-indhic--ai]](https://huggingface.co/indhic-ai/MiniMax-H3-CrispVAE/resolve/main/minimax_h3_crispvae_bf16.safetensors) |
 
 *FP8-mixed quantized VAE set by [dummy9996](https://huggingface.co/dummy9996/minimax_h3_vae_fp8) — smaller video VAE (2.60 GB, fp8) and audio VAE (289 MB, bf16) for low-VRAM workflows.*
 
@@ -27,6 +31,8 @@ Separated VAE files for MiniMax-H3. The video VAE and audio VAE are required for
 
 *■ **dully3865 anime VAE** ([repo](https://huggingface.co/dully3865/Minimax_H3_seamless_anime_VAE)) — drop-in replacement for the stock fp16 video VAE (identical key set): fine-tuned for 2D/anime expressiveness, removes the 16×16 and 256×256 grid artifacts, sharper edges, fixes flushed anime skin tones. Ships a TensorRT/ONNX decoder (4.53 GB external data). ⚠ï¸ The ONNX build keeps the last frame instead of frame 3 for single-frame decode (≈ − 15 dB) — same as the stock VAE. MiniMax H3 Community License.*
 
+*■ **CrispVAE** ([indhic-ai](https://huggingface.co/indhic-ai/MiniMax-H3-CrispVAE)) — 24-layer Sol-H3-VAE-based decoder with a clip-wide content anchor and a detail head; faster than the stock decoder and crisper on raw latents. ⚠️ Use the [Load MiniMax-H3 CrispVAE](https://github.com/dheeai/ComfyUI-H3-CrispVAE) node — stock Load VAE silently skips the anchor and detail heads. Decoder-only files cannot encode. MiniMax H3 Community License (excludes EU/UK/KR/US).*
+
 <p id="tae" align="center">· · · · · · · · · · · · · ·</p>
 
 ### ▣ Tiny Autoencoder (TAE)
@@ -36,6 +42,9 @@ Tiny 2D VAE for fast H3 previews by [Kijai](https://huggingface.co/Kijai/MiniMax
 | Component | Size | Download |
 | :--- | :---: | :--- |
 | TAE (preview VAE) | 9 MB | [![][gh-Kijai]](https://huggingface.co/Kijai/MiniMax-H3-TAE/resolve/main/vae_approx/taeh3.safetensors) |
+| TAEH3 (temporal preview) | 21.7 MB | [![][gh-Alissonerdx]](https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/resolve/main/vae_approx/taeh3.safetensors) |
+
+*Temporal TAEH3 copy (madebyollin, MIT) for ComfyUI's native previewer (`--preview-method taesd`); ⚠️ not the same file as the 2D TAEH3 above — same filename, different architecture, and core ComfyUI fails with the 2D one.*
 
 ### ▣ Image VAE (Mamad8)
 
@@ -80,7 +89,7 @@ Learned linear projections to condition H3 from a smaller text encoder — swap 
 
 ### ▣ Latent Upscaler (LBH-123-AI)
 
-Neural latent-space upscaler for MiniMax H3 video generation by [LBH-123-AI](https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler) — works directly on H3's 24-channel VAE latents to upscale spatial resolution (H×W) while preserving the time dimension, skipping the VAE decode → pixel-upscale → encode round-trip. 3D-convolution backbone (2D and 3D node variants), Apache-2.0. Pairs with the [ComfyUI_Minimax_h3_latent_Upscaler](https://github.com/LBH-123-AI/ComfyUI_Minimax_h3_latent_Upscaler) node. ⚠️ Saves **time, not VRAM** — the refine pass still runs at target resolution. [Asirus](https://huggingface.co/Asirus/Minimax-H3-Latent-Upscaler-BF16-MAXQUALITY) also ships a **BF16 Conservative v5** requantization, two FP16 **NEXORA** fine-tunes and stock FP16 / FP32 copies.
+Neural latent-space upscaler for MiniMax H3 video generation by [LBH-123-AI](https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler) — works directly on H3's 24-channel VAE latents to upscale spatial resolution (H×W) while preserving the time dimension, skipping the VAE decode → pixel-upscale → encode round-trip. 3D-convolution backbone (2D and 3D node variants), Apache-2.0. Pairs with the [ComfyUI_Minimax_h3_latent_Upscaler](https://github.com/LBH-123-AI/ComfyUI_Minimax_h3_latent_Upscaler) node. ⚠️ Saves **time, not VRAM** — the refine pass still runs at target resolution. [Asirus](https://huggingface.co/Asirus/Minimax-H3-Latent-Upscaler-BF16-MAXQUALITY) also ships a **BF16 Conservative v5** requantization, two FP16 **NEXORA** fine-tunes and stock FP16 / FP32 copies. Alissonerdx ships an **LMS v0.1** fine-tune (fp16; an fp32 copy lives in `experiments/`).
 
 | Component | Precision | Size | Download |
 | :--- | :---: | :---: | :--- |
@@ -90,15 +99,18 @@ Neural latent-space upscaler for MiniMax H3 video generation by [LBH-123-AI](htt
 | BF16 Conservative v5 | ![bf16][badge-bf16] | 691 MB | [![][gh-Asirus]](https://huggingface.co/Asirus/Minimax-H3-Latent-Upscaler-BF16-MAXQUALITY/resolve/main/minimax_h3_bf16_CONSERVATIVE_v5.safetensors) |
 | NEXORA FP16 · 400 steps | ![fp16][badge-fp16] | 691 MB | [![][gh-Asirus]](https://huggingface.co/Asirus/Minimax-H3-Latent-Upscaler-BF16-MAXQUALITY/resolve/main/Minimax_h3_NEXORA_LatentUpscaler_FP16_Steps400.safetensors) |
 | NEXORA FP16 · 6056 steps | ![fp16][badge-fp16] | 691 MB | [![][gh-Asirus]](https://huggingface.co/Asirus/Minimax-H3-Latent-Upscaler-BF16-MAXQUALITY/resolve/main/Minimax_h3_NEXORA_LatentUpscaler_FP16_Steps6056.safetensors) |
+| LMS Upscaler v0.1 | ![fp16][badge-fp16] | 658.6 MB | [![][gh-Alissonerdx]](https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/resolve/main/latent_upscaler/h3_upscaler_lms_v0.1.safetensors) |
 
 <p id="tupscaler" align="center">· · · · · · · · · · · · · ·</p>
 
 ### ▣ Temporal Latent Upscaler (HyRo34)
 
-Single-pass 4x temporal latent upscaler for H3 that repairs fast-motion smear and ghosting in latent space. Pairs with the [H3 Temporal Latent Upscaler](https://github.com/HyRo34/Minimax-H3-Temporal-Latent-Upscaler) node pack (`v2.0.0+`). CC BY-NC 4.0.
+Single-pass 4x temporal latent upscaler for H3 that repairs fast-motion smear and ghosting in latent space; V3 adds motion-warped alignment and 16:9 / 9:16 / 1:1 training. Pairs with the [H3 Temporal Latent Upscaler](https://github.com/HyRo34/Minimax-H3-Temporal-Latent-Upscaler) node pack (`v3.0`, six workflows). CC BY-NC 4.0.
 
 | Component | Precision | Size | Download |
 | :--- | :---: | :---: | :--- |
+| Temporal Upscaler 4x · V3 | ![bf16][badge-bf16] | 660.6 MB | [![][gh-BobMcoy]](https://huggingface.co/BobMcoy/MinimaxH3_Temporal_Upscaler4x/resolve/main/minimax_h3_temporal_upscaler_4x_desmear_v3_bf16.safetensors) |
+| Temporal Upscaler 4x · V3-B RF (exp) | ![bf16][badge-bf16] | 704.5 MB | [![][gh-BobMcoy]](https://huggingface.co/BobMcoy/MinimaxH3_Temporal_Upscaler4x/resolve/main/minimax_h3_temporal_upscaler_4x_desmear_v3b_rf_exp_bf16.safetensors) |
 | Temporal Upscaler 4x · V2 | ![bf16][badge-bf16] | 659.0 MB | [![][gh-BobMcoy]](https://huggingface.co/BobMcoy/MinimaxH3_Temporal_Upscaler4x/resolve/main/minimax_h3_temporal_upscaler_4x_desmear_v2_bf16.safetensors) |
 | Temporal Upscaler 4x · V1 | ![bf16][badge-bf16] | 658.6 MB | [![][gh-BobMcoy]](https://huggingface.co/BobMcoy/MinimaxH3_Temporal_Upscaler4x/resolve/main/minimax_h3_temporal_upscaler_4x_desmear_v1_bf16.safetensors) |
 

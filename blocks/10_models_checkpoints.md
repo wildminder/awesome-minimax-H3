@@ -192,10 +192,17 @@ Official and ComfyUI-repackaged model files.
 | `ref2v fusion 8-step lite · comfyui` | 8 | Full | ![bf16][badge-bf16] | 0.75 GB | [![][gh-lightx2v]](https://huggingface.co/lightx2v/Minimax-H3-Turbo-Fusion/resolve/main/minimax_h3_ref2v_turbo_fusion_8step_v1.0_lite_r32_comfyui.safetensors) |
 | `ref2v fusion 8-step pruned · comfyui` | 8 | Pruned | ![bf16][badge-bf16] | 4.86 GB | [![][gh-lightx2v]](https://huggingface.co/lightx2v/Minimax-H3-Turbo-Fusion/resolve/main/pruned/minimax_h3_ref2v_turbo_fusion_8step_v1.0_pruned_comfyui.safetensors) |
 | `ref2v fusion 8-step lite pruned · comfyui` | 8 | Pruned | ![bf16][badge-bf16] | 0.76 GB | [![][gh-lightx2v]](https://huggingface.co/lightx2v/Minimax-H3-Turbo-Fusion/resolve/main/pruned/minimax_h3_ref2v_turbo_fusion_8step_v1.0_lite_r32_pruned_comfyui.safetensors) |
+| `hybrid b25-49 · SweetsmileV2` | few-step | Full | ![bf16][badge-bf16] | 4.36 GB | [![][gh-SweetSmile]](https://huggingface.co/SweetSmile/MiniMax-H3-Hybrid-sweetsmile-LoRA/resolve/main/minimax_h3_hybrid_b25_49-SweetsmileV2-bf16.safetensors) |
+| `hybrid b25-49 · SweetsmileV3` | few-step | Full | ![bf16][badge-bf16] | 4.30 GB | [![][gh-SweetSmile]](https://huggingface.co/SweetSmile/MiniMax-H3-Hybrid-sweetsmile-LoRA/resolve/main/minimax_h3_hybrid_b25_49-SweetsmileV3-bf16.safetensors) |
+| `hybrid b25-49 · smilesweetbase` | few-step | Full | ![bf16][badge-bf16] | 3.72 GB | [![][gh-SweetSmile]](https://huggingface.co/SweetSmile/MiniMax-H3-Hybrid-sweetsmile-LoRA/resolve/main/minimax_h3_hybrid_b25_49-smilesweetbase-bf16.safetensors) |
+| `hybrid b25-49 · sweetsmile V1` | few-step | Full | ![bf16][badge-bf16] | 1.76 GB | [![][gh-SweetSmile]](https://huggingface.co/SweetSmile/MiniMax-H3-Hybrid-sweetsmile-LoRA/resolve/main/minimax_h3_hybrid_b25_49-sweetsmile-bf16.safetensors) |
+| `SolarRenderer 4-step · fro_dyn99` | 4 | Full | ![bf16][badge-bf16] | 1.32 GB | [![][gh-Alissonerdx]](https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/resolve/main/loras/solarrenderer/solarrenderer_4step_comfy_fro_dyn99.safetensors) |
+| `SolarRenderer 4-step · full` | 4 | Full | ![bf16][badge-bf16] | 5.47 GB | [![][gh-Alissonerdx]](https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/resolve/main/loras/solarrenderer/solarrenderer_4step_comfy.safetensors) |
 
 *CROWN HyperPDMD-HD is an acceleration-and-sharpness LoRA that also restores detail on non-BF16 bases. Its repo ships nine T2V / I2V / R2V [workflows](https://huggingface.co/S3ckn11g0r/CROWN-MiniMax-H3-HyperPDMD-HD-3-4Step-LoRA/tree/main/workflows).*
 
 *larryvrh also publishes experimental training checkpoints — see the [repo](https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora/tree/main).*
+*[SweetSmile Hybrid b25-49](https://huggingface.co/SweetSmile/MiniMax-H3-Hybrid-sweetsmile-LoRA) — few-step acceleration LoRAs for the Hybrid (b25-49) base; V2 fixes V1's oily-sheen look. Apache-2.0.*
 *ModelsLab's `v4+rl` files keep the Turbo V4 and RL adapters as exact side-by-side branches — ⚠️ load as LoRA branches, not merged into base weights. The repo also ships a 1.10 GB Ref2VA DWD head file (`minimax_h3_ref2va_dwd_head_v1.safetensors`, undocumented). MiniMax H3 Community License.*
 *lightx2v **Turbo Fusion** folds its Ref2VA distillation, Pika Flex and Larry's Turbo V4 into one LoRA; ⚠️ do not stack the component LoRAs on top. `lite r32` are smaller compressed builds; `pruned/` targets pruned bases. `_comfyui` files use the ComfyUI key layout. MiniMax H3 Community License.*
 
@@ -243,6 +250,30 @@ The two distillations are structurally different and are **not** interchangeable
 * **The rank-256 LoRA extract** (`8step/..._lora_r256_comfyui`, 2.57 GB) is **approximate** — it captures only about half of the update; use it to move your own base part-way toward 8-step, not as a substitute for the checkpoint.*
 * **4-step settings: `shift_video 6 / shift_audio 3`** — the 12/3 default is wrong for the 4-step. 8-step keeps 12/3.
 * The repo was renamed (`...-Turbo-4step-ComfyUI` redirects here) and the 8-step files moved out of a separate repo, so older links to `Wuli-MiniMax-H3-Turbo-8step-ComfyUI` are stale.
+
+#### Mini Turbo Experiments (PotatoForge)
+
+SVD-truncated copies of existing turbo LoRAs (lightx2v, TaoMate, DMAD, silveroxides Dareties, Pika Flex) by [PotatoForge](https://huggingface.co/PotatoForge/minimax-h3-mini-loras-experiments) — 9–101 MB instead of 1–4 GB. ⚠️ Barely tested; not retrained. MiniMax H3 Community License (excludes EU/UK/KR/US).
+
+| Variant | Steps | Precision | Size | Download |
+| :--- | :---: | :--- | :---: | :--- |
+| `lightx2v fl2v 4-step v1.3 · r1 per-qkv` | 4 | ![bf16][badge-bf16] | 14.6 MB | [![][gh-PotatoForge]](https://huggingface.co/PotatoForge/minimax-h3-mini-loras-experiments/resolve/main/minimax_h3_lowrank/lightx2v_fl2v_4step_v1.3/minimax_h3_fl2v_turbo_4step_v1.3_768p_comfyui_bf16_rank1_per_qkv_bf16.safetensors) |
+| `lightx2v fl2v 4-step v1.3 · r1` | 4 | ![bf16][badge-bf16] | 9.3 MB | [![][gh-PotatoForge]](https://huggingface.co/PotatoForge/minimax-h3-mini-loras-experiments/resolve/main/minimax_h3_lowrank/lightx2v_fl2v_4step_v1.3/minimax_h3_fl2v_turbo_4step_v1.3_768p_comfyui_bf16_rank1_bf16.safetensors) |
+| `lightx2v fl2v 4-step v1.3 · r4` | 4 | ![bf16][badge-bf16] | 37.0 MB | [![][gh-PotatoForge]](https://huggingface.co/PotatoForge/minimax-h3-mini-loras-experiments/resolve/main/minimax_h3_lowrank/lightx2v_fl2v_4step_v1.3/minimax_h3_fl2v_turbo_4step_v1.3_768p_comfyui_bf16_rank4_bf16.safetensors) |
+| `lightx2v fl2v 4-step v1.1 · r1 per-qkv` | 4 | ![bf16][badge-bf16] | 14.6 MB | [![][gh-PotatoForge]](https://huggingface.co/PotatoForge/minimax-h3-mini-loras-experiments/resolve/main/minimax_h3_lowrank/lightx2v_fl2v_4step_v1.1/minimax_h3_fl2v_turbo_4step_v1.1_768p_comfyui_bf16_rank1_per_qkv_bf16.safetensors) |
+| `lightx2v fl2v 4-step v1.1 · r4` | 4 | ![bf16][badge-bf16] | 37.0 MB | [![][gh-PotatoForge]](https://huggingface.co/PotatoForge/minimax-h3-mini-loras-experiments/resolve/main/minimax_h3_lowrank/lightx2v_fl2v_4step_v1.1/minimax_h3_fl2v_turbo_4step_v1.1_768p_comfyui_bf16_rank4_bf16.safetensors) |
+| `lightx2v fl2v 8-step v1.2 · r1 per-qkv` | 8 | ![bf16][badge-bf16] | 24.2 MB | [![][gh-PotatoForge]](https://huggingface.co/PotatoForge/minimax-h3-mini-loras-experiments/resolve/main/minimax_h3_lowrank/lightx2v_fl2v_8step_v1.2/minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16_rank1_per_qkv_bf16.safetensors) |
+| `lightx2v fl2v 8-step v1.2 · r4` | 8 | ![bf16][badge-bf16] | 75.1 MB | [![][gh-PotatoForge]](https://huggingface.co/PotatoForge/minimax-h3-mini-loras-experiments/resolve/main/minimax_h3_lowrank/lightx2v_fl2v_8step_v1.2/minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16_rank4_bf16.safetensors) |
+| `lightx2v ref2v 8-step v1.1 · r1 per-qkv` | 8 | ![bf16][badge-bf16] | 14.6 MB | [![][gh-PotatoForge]](https://huggingface.co/PotatoForge/minimax-h3-mini-loras-experiments/resolve/main/minimax_h3_lowrank/lightx2v_ref2v_8step_v1.1/minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16_rank1_per_qkv_bf16.safetensors) |
+| `lightx2v ref2v 8-step v1.1 · r4` | 8 | ![bf16][badge-bf16] | 37.0 MB | [![][gh-PotatoForge]](https://huggingface.co/PotatoForge/minimax-h3-mini-loras-experiments/resolve/main/minimax_h3_lowrank/lightx2v_ref2v_8step_v1.1/minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16_rank4_bf16.safetensors) |
+| `TaoMate FL2VA 3-step · r4` | 3 | ![bf16][badge-bf16] | 37.0 MB | [![][gh-PotatoForge]](https://huggingface.co/PotatoForge/minimax-h3-mini-loras-experiments/resolve/main/minimax_h3_lowrank/taomate_fl2va_3step/TaoMate-H3-FL2VA-3Step-ComfyUI-BF16_rank4_bf16.safetensors) |
+| `DMAD 4-step full-critic · r4 per-qkv` | 4 | ![bf16][badge-bf16] | 58.4 MB | [![][gh-PotatoForge]](https://huggingface.co/PotatoForge/minimax-h3-mini-loras-experiments/resolve/main/minimax_h3_lowrank/dmad_4step_full_critic/dmad_minimax_h3_4step_full_critic_comfyui_rank4_per_qkv_bf16.safetensors) |
+| `DMAD 8-step full-critic · r4 per-qkv` | 8 | ![bf16][badge-bf16] | 58.4 MB | [![][gh-PotatoForge]](https://huggingface.co/PotatoForge/minimax-h3-mini-loras-experiments/resolve/main/minimax_h3_lowrank/dmad_8step_full_critic/dmad_minimax_h3_8step_full_critic_comfyui_rank4_per_qkv_bf16.safetensors) |
+| `Silver Dareties 4→8-step · r1 per-qkv` | 4→8 | ![bf16][badge-bf16] | 24.2 MB | [![][gh-PotatoForge]](https://huggingface.co/PotatoForge/minimax-h3-mini-loras-experiments/resolve/main/minimax_h3_lowrank/silver_dareties_4to8step/minimax_h3_fl2v_lightx2v_turbo_4to8step_v0.1-v1.0_768p_v4_step600_dareties_rank1_per_qkv_bf16.safetensors) |
+| `Silver Dareties 4→8-step · r4` | 4→8 | ![bf16][badge-bf16] | 75.1 MB | [![][gh-PotatoForge]](https://huggingface.co/PotatoForge/minimax-h3-mini-loras-experiments/resolve/main/minimax_h3_lowrank/silver_dareties_4to8step/minimax_h3_fl2v_lightx2v_turbo_4to8step_v0.1-v1.0_768p_v4_step600_dareties_rank4_bf16.safetensors) |
+| `Silver Dareties 4→8-step · r4 per-qkv` | 4→8 | ![bf16][badge-bf16] | 96.4 MB | [![][gh-PotatoForge]](https://huggingface.co/PotatoForge/minimax-h3-mini-loras-experiments/resolve/main/minimax_h3_lowrank/silver_dareties_4to8step/minimax_h3_fl2v_lightx2v_turbo_4to8step_v0.1-v1.0_768p_v4_step600_dareties_rank4_per_qkv_bf16.safetensors) |
+| `Pika Flex Turbo 8-step HD · r4` | 8 | ![bf16][badge-bf16] | 37.0 MB | [![][gh-PotatoForge]](https://huggingface.co/PotatoForge/minimax-h3-mini-loras-experiments/resolve/main/minimax_h3_lowrank/pika_flex_8step_hd/pika_h3_flex_turbo_8step_hd_fl2va_rank4_bf16.safetensors) |
+| `Pika Flex Turbo 8-step HD · r4 per-qkv` | 8 | ![bf16][badge-bf16] | 58.4 MB | [![][gh-PotatoForge]](https://huggingface.co/PotatoForge/minimax-h3-mini-loras-experiments/resolve/main/minimax_h3_lowrank/pika_flex_8step_hd/pika_h3_flex_turbo_8step_hd_fl2va_rank4_per_qkv_bf16.safetensors) |
 
 <p id="quants" align="center">══════════════════════════════════</p>
 
@@ -574,6 +605,16 @@ Accelerated FL2VA/Ref2VA hybrid checkpoint with DMAD and PDMD distillation baked
 | Singularity ref2va v3 | ![bf16][badge-bf16] | 61.73 GB | [![][gh-DataifyResearch]](https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3/resolve/main/Minimax-h3_Singularity_ref2va_v3_bf16.safetensors) |
 | Singularity ref2va v3 | ![int8][badge-int8] | 31.67 GB | [![][gh-DataifyResearch]](https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3/resolve/main/Minimax-h3_Singularity_ref2va_v3_int8.safetensors) |
 | Singularity ref2va v3 · pruned | ![int8][badge-int8] | 19.53 GB | [![][gh-DataifyResearch]](https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3/resolve/main/Minimax-h3_Singularity_ref2va_v3_pruned_int8.safetensors) |
+
+#### MiniMax-H3-Looped (ModelsLab)
+
+**MiniMax-H3-Looped** — diffusers-format H3 checkpoint with a recurrent-depth adapter and clean-audio, speech-gated training for steadier motion and cleaner silence; built on pi-H3 1.5 and Singularity V3. ⚠️ Needs the [ModelsLab/MiniMax-H3-Looped](https://github.com/ModelsLab/MiniMax-H3-Looped) pipeline (`from_pretrained`), not a ComfyUI drop-in. MiniMax H3 Community License.
+
+| Checkpoint | Precision | Size | Download |
+| :--- | :---: | :---: | :--- |
+| Looped H3 · pruned Ref2VA transformer | ![int8][badge-int8] | 19.53 GB | [![][gh-ModelsLab]](https://huggingface.co/ModelsLab/MiniMax-H3-Looped/resolve/main/transformer_ref/Minimax-h3_Singularity_ref2va_v3_pruned_int8.safetensors) |
+| Looped H3 adapter v2.1 | ![bf16][badge-bf16] | 86.7 MB | [![][gh-ModelsLab]](https://huggingface.co/ModelsLab/MiniMax-H3-Looped/resolve/main/looped_adapter/looped_h3_adapter.safetensors) |
+| pi-H3 step23 aligned | ![fp16][badge-fp16] | 480.1 MB | [![][gh-ModelsLab]](https://huggingface.co/ModelsLab/MiniMax-H3-Looped/resolve/main/pih3_step23_aligned/diffusion_pytorch_model.safetensors) |
 
 #### PRISM — Singularity × 10Eros-Max (OliviaRossi)
 

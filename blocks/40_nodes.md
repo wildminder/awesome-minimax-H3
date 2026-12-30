@@ -33,6 +33,7 @@
 | [Herrgotts-H3-Infinite-Continuation-Suite](https://github.com/HerrgottMargott/Herrgotts-H3-Infinite-Continuation-Suite) | HerrgottMargott | ![Conditioning][cat-cond] | Video continuation across segments with crossfade and audio de-click. |
 | [MiniMaxH3-Cache](https://github.com/lihaoyun6/ComfyUI-MiniMaxH3-Cache) | lihaoyun6 | ![Acceleration][cat-accel] | EasyCache-style transformer block cache reused across timesteps. |
 | [H3VAE_TRT](https://github.com/lihaoyun6/ComfyUI-H3VAE_TRT) | lihaoyun6 | ![Acceleration][cat-accel] | Compile the H3 ONNX VAE to TensorRT for faster encode/decode. |
+| [H3 CrispVAE](https://github.com/dheeai/ComfyUI-H3-CrispVAE) | dheeai | ![Acceleration][cat-accel] | Loader and decode nodes for CrispVAE weights; stock Load VAE skips the anchor and detail heads. |
 | [MiniMax H3 Block Cache T8](https://github.com/T8mars/comfyui-minimax-h3-blockcache-T8) | T8mars | ![Acceleration][cat-accel] | F1B0 block cache skips up to 49 of 50 blocks per step. |
 | [TE-Speed-MiniMaxH3-OSS](https://github.com/HELPMEEADICE/TE-Speed-MiniMaxH3-OSS) | HELPMEEADICE | ![Acceleration][cat-accel] | Block-cache accelerator for the H3 DiT loop, about 45% faster. |
 | [MiniMaxH3 Dual-Clock Euler Sampler](https://github.com/shuaixn/ComfyUI-MiniMaxH3DualClockSampler) | shuaixn | ![Acceleration][cat-accel] | Separate video and audio schedules fix Turbo audio crackle at 4 steps. |
@@ -80,7 +81,7 @@
 | [SOLRICKS Upscaler](https://github.com/SOLRICKS/comfyui-solricks) | SOLRICKS | ![Upscaling][cat-upscale] | Upscales an H3 video through a latent upscaler plus an INT8 refiner; also ships anti-aliasing nodes. |
 | [Banzhang All](https://github.com/alinuo666/ComfyUI-Banzhang-All) | alinuo666 | ![Conditioning][cat-cond] | Chinese-language H3 node pack: three-pass sampling, multi-segment chaining, director studio and VRAM tools. ⚠️ Chinese UI; needs a full ComfyUI restart. GPL-3.0. |
 | [ComfyUI-H3-Text-Encoders](https://github.com/alisson-anjos/ComfyUI-H3-Text-Encoders) | alisson-anjos | ![Prompt][cat-prompt] | Plato's Key calibration and encoder loading for Qwen / Gemma / Inkling text encoders on H3; six workflows. ⚠️ GPL-3.0. |
-| [H3 Temporal Latent Upscaler](https://github.com/HyRo34/Minimax-H3-Temporal-Latent-Upscaler) | HyRo34 | ![Upscaling][cat-upscale] | Adaptive temporal repair and joint spatial latent upscaling for H3; four workflows. |
+| [H3 Temporal Latent Upscaler](https://github.com/HyRo34/Minimax-H3-Temporal-Latent-Upscaler) | HyRo34 | ![Upscaling][cat-upscale] | Adaptive temporal repair and joint spatial latent upscaling for H3; six workflows. |
 | [BetterRef](https://github.com/yaoliliu/BetterRef) | yaoliliu | ![Conditioning][cat-cond] | Multi-character references with editable role masks for native MiniMax H3 Image. |
 | [H3-ReTime](https://github.com/Alex240z/ComfyUI-H3-ReTime) | Alex240z | ![Upscaling][cat-upscale] | Temporal upscale from four images per latent to one for clearer H3 motion. |
 | [H3Anim](https://github.com/Ercelcan/Comfyui-H3Anim) | Ercelcan | ![Conditioning][cat-cond] | H3 animation generation with transparency and sprite-sheet export. |
